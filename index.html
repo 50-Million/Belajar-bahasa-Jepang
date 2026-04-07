@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nihongo Dōjō — Belajar Bahasa Jepang</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d0f;
+  --bg2: #141418;
+  --bg3: #1c1c22;
+  --card: #1e1e26;
+  --border: #2e2e3a;
+  --red: #e8473f;
+  --red2: #ff6b63;
+  --gold: #f0a500;
+  --gold2: #ffd166;
+  --teal: #4ecdc4;
+  --blue: #4a9eff;
+  --text: #f0ede8;
+  --muted: #7a7a8e;
+  --muted2: #555568;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Space Mono',monospace;min-height:100vh;overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+/* ── PARTICLES BG ── */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.particle{position:absolute;font-family:'Noto Serif JP',serif;color:rgba(232,71,63,0.06);animation:drift linear infinite;user-select:none;}
+@keyframes drift{from{transform:translateY(100vh) rotate(0deg);}to{transform:translateY(-20vh) rotate(360deg);}}
+
+/* ── LAYOUT ── */
+#app{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 16px 80px;}
+
+/* ── HEADER ── */
+.site-header{text-align:center;padding:40px 0 32px;border-bottom:1px solid var(--border);margin-bottom:32px;}
+.site-logo{font-family:'Noto Serif JP',serif;font-size:clamp(2rem,8vw,3.5rem);font-weight:900;color:var(--red);letter-spacing:0.05em;line-height:1;display:block;text-shadow:0 0 40px rgba(232,71,63,0.4);}
+.site-sub{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-top:8px;display:block;}
+
+/* XP BAR */
+.xp-bar-wrap{margin:20px auto 0;max-width:400px;}
+.xp-info{display:flex;justify-content:space-between;font-size:0.65rem;color:var(--muted);margin-bottom:6px;letter-spacing:0.1em;}
+.xp-track{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:3px;transition:width 0.6s cubic-bezier(.34,1.56,.64,1);}
+.stats-row{display:flex;justify-content:center;gap:24px;margin-top:16px;}
+.stat-pill{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:6px 16px;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;}
+.stat-pill span{color:var(--gold);font-weight:700;}
+
+/* ── NAV TABS ── */
+.nav-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:28px;scrollbar-width:none;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.tab-btn{flex-shrink:0;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 18px;font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--muted);cursor:pointer;transition:all 0.2s;letter-spacing:0.1em;white-space:nowrap;}
+.tab-btn:hover{border-color:var(--red);color:var(--text);}
+.tab-btn.active{background:var(--red);border-color:var(--red);color:#fff;}
+.tab-btn .tab-icon{display:block;font-family:'Noto Serif JP',serif;font-size:1.2rem;margin-bottom:2px;text-align:center;}
+
+/* ── SECTION ── */
+.section{display:none;animation:fadeIn 0.3s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SECTION TITLE ── */
+.sec-title{font-family:'Noto Serif JP',serif;font-size:1.5rem;font-weight:700;margin-bottom:6px;}
+.sec-desc{font-size:0.72rem;color:var(--muted);margin-bottom:24px;line-height:1.7;letter-spacing:0.05em;}
+
+/* ── HIRAGANA / KATAKANA GRID ── */
+.kana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin-bottom:28px;}
+.kana-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center;cursor:pointer;transition:all 0.2s;position:relative;}
+.kana-card:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,71,63,0.15);}
+.kana-card.learned{border-color:var(--teal);background:rgba(78,205,196,0.08);}
+.kana-char{font-family:'Noto Serif JP',serif;font-size:1.6rem;font-weight:700;display:block;line-height:1.2;}
+.kana-rom{font-size:0.62rem;color:var(--muted);margin-top:4px;letter-spacing:0.1em;}
+.kana-card.learned .kana-rom{color:var(--teal);}
+.learned-badge{position:absolute;top:4px;right:4px;width:8px;height:8px;background:var(--teal);border-radius:50%;}
+
+/* ── QUIZ AREA ── */
+.quiz-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;margin-bottom:20px;}
+.quiz-prompt{text-align:center;margin-bottom:28px;}
+.quiz-char{font-family:'Noto Serif JP',serif;font-size:clamp(3rem,12vw,5rem);font-weight:900;color:var(--text);display:block;line-height:1;margin-bottom:8px;text-shadow:0 0 30px rgba(240,165,0,0.2);}
+.quiz-hint{font-size:0.68rem;color:var(--muted);letter-spacing:0.15em;}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.opt-btn{background:var(--bg3);border:2px solid var(--border);border-radius:10px;padding:14px;font-family:'Space Mono',monospace;font-size:0.85rem;color:var(--text);cursor:pointer;transition:all 0.2s;text-align:center;}
+.opt-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold);}
+.opt-btn.correct{border-color:var(--teal)!important;background:rgba(78,205,196,0.12)!important;color:var(--teal)!important;}
+.opt-btn.wrong{border-color:var(--red)!important;background:rgba(232,71,63,0.12)!important;color:var(--red)!important;}
+.opt-btn:disabled{cursor:default;}
+.quiz-feedback{text-align:center;margin-top:20px;min-height:40px;}
+.feedback-text{font-size:0.8rem;padding:10px 20px;border-radius:8px;display:inline-block;letter-spacing:0.08em;}
+.feedback-correct{background:rgba(78,205,196,0.12);color:var(--teal);border:1px solid var(--teal);}
+.feedback-wrong{background:rgba(232,71,63,0.1);color:var(--red);border:1px solid var(--red);}
+.next-btn{display:block;width:100%;margin-top:16px;background:var(--red);border:none;border-radius:10px;padding:14px;font-family:'Space Mono',monospace;font-size:0.82rem;color:#fff;cursor:pointer;transition:all 0.2s;letter-spacing:0.1em;}
+.next-btn:hover{background:var(--red2);transform:translateY(-1px);}
+
+/* ── VOCAB CARDS ── */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:24px;}
+.vocab-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.vocab-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));transform:scaleX(0);transition:transform 0.3s;}
+.vocab-card:hover::before,.vocab-card.flipped::before{transform:scaleX(1);}
+.vocab-front,.vocab-back{transition:all 0.2s;}
+.vocab-jp{font-family:'Noto Serif JP',serif;font-size:1.6rem;font-weight:700;display:block;margin-bottom:4px;}
+.vocab-rom{font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;}
+.vocab-id{font-size:0.9rem;color:var(--gold2);margin-top:8px;display:none;}
+.vocab-card.flipped .vocab-id{display:block;}
+.vocab-tag{font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:rgba(232,71,63,0.15);color:var(--red);display:inline-block;margin-bottom:10px;}
+
+/* ── GRAMMAR SECTION ── */
+.grammar-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:16px;cursor:pointer;transition:all 0.2s;}
+.grammar-item:hover{border-color:var(--gold);}
+.grammar-item.open{border-color:var(--gold);}
+.grammar-header{display:flex;justify-content:space-between;align-items:center;}
+.grammar-pattern{font-family:'Noto Serif JP',serif;font-size:1.1rem;font-weight:700;color:var(--gold2);}
+.grammar-level{font-size:0.6rem;letter-spacing:0.15em;padding:3px 10px;border-radius:4px;background:rgba(74,158,255,0.15);color:var(--blue);}
+.grammar-arrow{color:var(--muted);transition:transform 0.2s;font-size:0.8rem;}
+.grammar-item.open .grammar-arrow{transform:rotate(180deg);}
+.grammar-body{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);}
+.grammar-item.open .grammar-body{display:block;}
+.grammar-mean{font-size:0.8rem;color:var(--muted);line-height:1.7;margin-bottom:12px;}
+.grammar-ex{background:var(--bg3);border-radius:8px;padding:12px 16px;margin-bottom:8px;}
+.grammar-jp{font-family:'Noto Serif JP',serif;font-size:1rem;display:block;margin-bottom:4px;}
+.grammar-id2{font-size:0.72rem;color:var(--muted);}
+
+/* ── QUIZ INPUT ── */
+.input-quiz{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px;}
+.input-field{width:100%;background:var(--bg3);border:2px solid var(--border);border-radius:10px;padding:14px 18px;font-family:'Space Mono',monospace;font-size:1rem;color:var(--text);outline:none;margin-top:16px;transition:border-color 0.2s;}
+.input-field:focus{border-color:var(--gold);}
+.submit-btn{margin-top:12px;background:var(--gold);border:none;border-radius:10px;padding:13px 28px;font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--bg);cursor:pointer;transition:all 0.2s;font-weight:700;letter-spacing:0.1em;}
+.submit-btn:hover{background:var(--gold2);transform:translateY(-1px);}
+
+/* ── AI CHAT ── */
+.chat-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.chat-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.chat-avatar{width:36px;height:36px;background:linear-gradient(135deg,var(--red),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:700;color:#fff;flex-shrink:0;}
+.chat-name{font-size:0.8rem;font-weight:700;letter-spacing:0.05em;}
+.chat-status{font-size:0.62rem;color:var(--teal);}
+.chat-messages{height:380px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;}
+.msg{max-width:80%;animation:msgIn 0.3s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.msg.ai{align-self:flex-start;}
+.msg.user{align-self:flex-end;}
+.msg-bubble{padding:12px 16px;border-radius:12px;font-size:0.8rem;line-height:1.7;}
+.msg.ai .msg-bubble{background:var(--bg3);border:1px solid var(--border);border-bottom-left-radius:4px;}
+.msg.user .msg-bubble{background:var(--red);color:#fff;border-bottom-right-radius:4px;}
+.msg-jp{font-family:'Noto Serif JP',serif;font-size:1rem;display:block;margin-bottom:4px;}
+.chat-input-row{padding:16px;border-top:1px solid var(--border);display:flex;gap:10px;}
+.chat-input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:11px 16px;font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--text);outline:none;}
+.chat-input:focus{border-color:var(--red);}
+.chat-send{background:var(--red);border:none;border-radius:8px;padding:11px 20px;font-family:'Space Mono',monospace;font-size:0.75rem;color:#fff;cursor:pointer;transition:background 0.2s;white-space:nowrap;}
+.chat-send:hover{background:var(--red2);}
+.chat-send:disabled{opacity:0.5;cursor:default;}
+.typing-indicator{display:flex;gap:4px;padding:8px 4px;}
+.typing-dot{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:typingBounce 1.2s ease infinite;}
+.typing-dot:nth-child(2){animation-delay:0.2s;}
+.typing-dot:nth-child(3){animation-delay:0.4s;}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-6px);}}
+
+/* TOPIC SELECTOR */
+.topic-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.topic-pill{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:7px 16px;font-size:0.68rem;color:var(--muted);cursor:pointer;transition:all 0.2s;letter-spacing:0.08em;}
+.topic-pill:hover,.topic-pill.active{background:rgba(232,71,63,0.12);border-color:var(--red);color:var(--red2);}
+
+/* ── PROGRESS SECTION ── */
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:28px;}
+.prog-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;}
+.prog-label{font-size:0.65rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:10px;}
+.prog-val{font-family:'Noto Serif JP',serif;font-size:2rem;font-weight:900;line-height:1;margin-bottom:8px;}
+.prog-bar{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:2px;transition:width 0.8s ease;}
+
+/* STREAK CALENDAR */
+.streak-calendar{display:flex;gap:4px;flex-wrap:wrap;margin-top:16px;}
+.streak-day{width:16px;height:16px;border-radius:3px;background:var(--bg3);}
+.streak-day.done{background:var(--red);}
+.streak-day.today{background:var(--gold);box-shadow:0 0 8px rgba(240,165,0,0.4);}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.modal-overlay.show{opacity:1;pointer-events:all;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:400px;width:100%;text-align:center;transform:scale(0.9);transition:transform 0.2s;}
+.modal-overlay.show .modal{transform:scale(1);}
+.modal-char{font-family:'Noto Serif JP',serif;font-size:4rem;font-weight:900;color:var(--red);display:block;line-height:1;margin-bottom:12px;}
+.modal-title{font-size:1rem;font-weight:700;margin-bottom:6px;}
+.modal-detail{font-size:0.75rem;color:var(--muted);line-height:1.8;margin-bottom:20px;}
+.modal-close{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 24px;font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--muted);cursor:pointer;}
+.modal-close:hover{color:var(--text);}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 20px;font-size:0.75rem;z-index:200;transform:translateY(60px);transition:transform 0.3s;letter-spacing:0.05em;}
+.toast.show{transform:translateY(0);}
+.toast.success{border-color:var(--teal);color:var(--teal);}
+.toast.fail{border-color:var(--red);color:var(--red);}
+
+/* SCORE BADGE */
+.score-badge{display:flex;align-items:center;justify-content:center;gap:16px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px 24px;margin-bottom:20px;}
+.score-item{text-align:center;}
+.score-num{font-family:'Noto Serif JP',serif;font-size:1.8rem;font-weight:900;display:block;line-height:1;}
+.score-lbl{font-size:0.6rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;}
+.score-divider{width:1px;height:40px;background:var(--border);}
+.score-item.correct .score-num{color:var(--teal);}
+.score-item.wrong .score-num{color:var(--red);}
+.score-item.streak .score-num{color:var(--gold);}
+
+/* VOCAB COUNT */
+.vocab-count-lbl{font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:12px;}
+
+/* KANJI CARD special */
+.kana-card.kanji-card{min-height:80px;}
+.kana-card.kanji-card .kana-char{font-size:1.9rem;}
+
+/* SEARCH HIGHLIGHT */
+.vocab-card.search-match::before{transform:scaleX(1);}
+
+/* QUIZ CHAR size for vocab/kanji */
+.quiz-char.small-char{font-size:clamp(1.8rem,8vw,3rem);}
+
+/* Grammar body 3rd example */
+.grammar-ex:nth-child(3){opacity:0.85;}
+
+/* Scrollable topic pills */
+.topic-pills{-webkit-overflow-scrolling:touch;}
+
+/* Kanji grid label */
+.kanji-section-label{
+  font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted2);margin:16px 0 8px;
+}
+
+/* AI quick topics wrap */
+#chatTopics{max-height:80px;overflow-y:auto;scrollbar-width:none;}
+#chatTopics::-webkit-scrollbar{display:none;}
+
+/* Progress section extra card */
+.prog-card.highlight{border-color:var(--gold);}
+
+/* ── ROADMAP ── */
+.roadmap-wrap{position:relative;padding-left:20px;}
+.roadmap-line{position:absolute;left:34px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--red),var(--gold),var(--teal));opacity:0.25;border-radius:2px;}
+
+.rm-stage{margin-bottom:12px;}
+.rm-stage-header{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:16px 18px;cursor:pointer;
+  transition:all 0.25s;position:relative;
+}
+.rm-stage-header:hover{border-color:var(--gold);transform:translateX(4px);}
+.rm-stage-header.active-stage{border-color:var(--red);background:rgba(232,71,63,0.06);}
+.rm-stage-header.done-stage{border-color:var(--teal);background:rgba(78,205,196,0.06);}
+.rm-stage-header.locked-stage{opacity:0.45;cursor:not-allowed;}
+.rm-stage-header.locked-stage:hover{transform:none;border-color:var(--border);}
+
+.rm-dot{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:900;
+  border:2px solid var(--border);background:var(--bg3);
+  transition:all 0.25s;
+}
+.rm-stage-header.active-stage .rm-dot{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 14px rgba(232,71,63,0.5);}
+.rm-stage-header.done-stage .rm-dot{background:var(--teal);border-color:var(--teal);color:var(--bg);box-shadow:0 0 14px rgba(78,205,196,0.4);}
+
+.rm-stage-info{flex:1;}
+.rm-stage-title{font-size:0.88rem;font-weight:700;letter-spacing:0.05em;margin-bottom:3px;}
+.rm-stage-sub{font-size:0.62rem;color:var(--muted);letter-spacing:0.08em;}
+.rm-stage-badge{
+  font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:3px 10px;border-radius:20px;white-space:nowrap;font-weight:700;
+}
+.badge-current{background:rgba(232,71,63,0.15);color:var(--red2);}
+.badge-done{background:rgba(78,205,196,0.15);color:var(--teal);}
+.badge-locked{background:rgba(255,255,255,0.05);color:var(--muted2);}
+
+.rm-stage-body{
+  display:none;
+  background:var(--bg2);border:1px solid var(--border);border-top:none;
+  border-radius:0 0 12px 12px;padding:20px 20px 20px 24px;
+  margin-top:-6px;
+}
+.rm-stage.open .rm-stage-body{display:block;animation:fadeIn 0.25s ease;}
+
+.rm-tasks{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.rm-task{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 14px;border-radius:10px;
+  background:var(--card);border:1px solid var(--border);
+  cursor:pointer;transition:all 0.2s;
+}
+.rm-task:hover{border-color:var(--gold);}
+.rm-task.task-done{background:rgba(78,205,196,0.05);border-color:rgba(78,205,196,0.3);}
+.rm-task.task-locked{opacity:0.4;cursor:not-allowed;}
+.rm-task.task-locked:hover{border-color:var(--border);}
+
+.task-check{
+  width:22px;height:22px;border-radius:6px;flex-shrink:0;margin-top:1px;
+  border:2px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;transition:all 0.2s;background:var(--bg3);
+}
+.rm-task.task-done .task-check{background:var(--teal);border-color:var(--teal);color:var(--bg);}
+
+.task-info{flex:1;}
+.task-title{font-size:0.8rem;font-weight:700;margin-bottom:3px;letter-spacing:0.03em;}
+.task-desc{font-size:0.65rem;color:var(--muted);line-height:1.6;letter-spacing:0.03em;}
+.task-xp{font-size:0.6rem;color:var(--gold);font-weight:700;margin-top:4px;letter-spacing:0.1em;}
+
+.task-action{
+  font-size:0.6rem;font-weight:700;letter-spacing:0.08em;
+  padding:5px 12px;border-radius:6px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);cursor:pointer;
+  transition:all 0.2s;white-space:nowrap;font-family:'Space Mono',monospace;
+  flex-shrink:0;
+}
+.task-action:hover{border-color:var(--red);color:var(--red2);}
+.rm-task.task-done .task-action{border-color:var(--teal);color:var(--teal);}
+
+/* Roadmap overall progress bar */
+.rm-overall{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:20px;margin-bottom:28px;
+}
+.rm-overall-title{font-size:0.65rem;color:var(--muted);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:12px;}
+.rm-overall-stats{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px;}
+.rm-stat{text-align:center;}
+.rm-stat-num{font-family:'Noto Serif JP',serif;font-size:1.6rem;font-weight:900;display:block;line-height:1;}
+.rm-stat-lbl{font-size:0.58rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-top:2px;}
+.rm-bar-wrap{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;}
+.rm-bar-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--teal));border-radius:4px;transition:width 0.8s cubic-bezier(.34,1.56,.64,1);}
+
+/* Milestone badges */
+.rm-milestones{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+.rm-milestone{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:20px;
+  background:var(--bg3);border:1px solid var(--border);
+  font-size:0.65rem;letter-spacing:0.08em;opacity:0.4;
+  transition:all 0.3s;
+}
+.rm-milestone.unlocked{opacity:1;border-color:var(--gold);background:rgba(240,165,0,0.08);}
+.rm-milestone .ms-icon{font-size:1.1rem;}
+.rm-milestone .ms-name{color:var(--text);font-weight:700;}
+
+/* Current level banner */
+.rm-level-banner{
+  display:flex;align-items:center;gap:16px;
+  background:linear-gradient(135deg,rgba(232,71,63,0.1),rgba(240,165,0,0.08));
+  border:1px solid rgba(232,71,63,0.25);border-radius:12px;
+  padding:16px 20px;margin-bottom:24px;
+}
+.rm-level-jp{font-family:'Noto Serif JP',serif;font-size:2.5rem;font-weight:900;color:var(--red);line-height:1;flex-shrink:0;}
+.rm-level-info{}
+.rm-level-name{font-size:1rem;font-weight:700;margin-bottom:4px;}
+.rm-level-tip{font-size:0.68rem;color:var(--muted);line-height:1.6;}
+@media(max-width:520px){
+  .options-grid{grid-template-columns:1fr;}
+  .kana-grid{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));}
+  .vocab-grid{grid-template-columns:1fr 1fr;}
+  .quiz-char{font-size:clamp(2.5rem,14vw,5rem);}
+  .stats-row{gap:10px;}
+  .stat-pill{padding:5px 10px;font-size:0.6rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<div id="app">
+  <!-- HEADER -->
+  <header class="site-header">
+    <span class="site-logo">日本語道場</span>
+    <span class="site-sub">Nihongo Dōjō — Belajar dari Nol sampai Fasih</span>
+    <div class="xp-bar-wrap">
+      <div class="xp-info"><span>LEVEL <span id="userLevel">1</span></span><span><span id="userXP">0</span> / <span id="nextXP">100</span> XP</span></div>
+      <div class="xp-track"><div class="xp-fill" id="xpBar" style="width:0%"></div></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-pill">🔥 Streak <span id="streakCount">0</span> hari</div>
+      <div class="stat-pill">✅ Benar <span id="correctTotal">0</span></div>
+      <div class="stat-pill">⭐ Kanji <span id="kanjiLearned">0</span></div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('hiragana')"><span class="tab-icon">あ</span>Hiragana</button>
+    <button class="tab-btn" onclick="showTab('katakana')"><span class="tab-icon">ア</span>Katakana</button>
+    <button class="tab-btn" onclick="showTab('vocab')"><span class="tab-icon">語</span>Kosakata</button>
+    <button class="tab-btn" onclick="showTab('grammar')"><span class="tab-icon">文</span>Tata Bahasa</button>
+    <button class="tab-btn" onclick="showTab('kanji')"><span class="tab-icon">漢</span>Kanji</button>
+    <button class="tab-btn" onclick="showTab('quiz')"><span class="tab-icon">✎</span>Latihan</button>
+    <button class="tab-btn" onclick="showTab('ai')"><span class="tab-icon">AI</span>Sensei AI</button>
+    <button class="tab-btn" onclick="showTab('roadmap')"><span class="tab-icon">🗺</span>Roadmap</button>
+    <button class="tab-btn" onclick="showTab('progress')"><span class="tab-icon">📊</span>Progress</button>
+  </div>
+
+  <!-- ═══ HIRAGANA ═══ -->
+  <div id="sec-hiragana" class="section active">
+    <div class="sec-title">ひらがな — Hiragana</div>
+    <div class="sec-desc">46 karakter dasar bahasa Jepang. Klik karakter untuk melihat cara baca dan contoh kata. Karakter yang sudah dikuasai akan ditandai hijau.</div>
+    <div class="score-badge">
+      <div class="score-item correct"><span class="score-num" id="hiraLearned">0</span><span class="score-lbl">Dikuasai</span></div>
+      <div class="score-divider"></div>
+      <div class="score-item"><span class="score-num">46</span><span class="score-lbl">Total</span></div>
+      <div class="score-divider"></div>
+      <div class="score-item streak"><span class="score-num" id="hiraPercent">0%</span><span class="score-lbl">Progress</span></div>
+    </div>
+    <div class="kana-grid" id="hiraganaGrid"></div>
+    <button class="next-btn" onclick="startKanaQuiz('hiragana')" style="background:var(--red);">⚡ Mulai Kuis Hiragana</button>
+  </div>
+
+  <!-- ═══ KATAKANA ═══ -->
+  <div id="sec-katakana" class="section">
+    <div class="sec-title">カタカナ — Katakana</div>
+    <div class="sec-desc">46 karakter untuk kata serapan asing, nama orang asing, dan onomatopeia. Klik untuk belajar, lalu uji dirimu!</div>
+    <div class="score-badge">
+      <div class="score-item correct"><span class="score-num" id="kataLearned">0</span><span class="score-lbl">Dikuasai</span></div>
+      <div class="score-divider"></div>
+      <div class="score-item"><span class="score-num">46</span><span class="score-lbl">Total</span></div>
+      <div class="score-divider"></div>
+      <div class="score-item streak"><span class="score-num" id="kataPercent">0%</span><span class="score-lbl">Progress</span></div>
+    </div>
+    <div class="kana-grid" id="katakanaGrid"></div>
+    <button class="next-btn" onclick="startKanaQuiz('katakana')" style="background:var(--red);">⚡ Mulai Kuis Katakana</button>
+  </div>
+
+  <!-- ═══ VOCAB ═══ -->
+  <div id="sec-vocab" class="section">
+    <div class="sec-title">語彙 — Kosakata</div>
+    <div class="sec-desc">Klik kartu untuk lihat arti. Pelajari kosakata penting per kategori. <span id="vocabTotalCount" style="color:var(--gold)">500+ kata tersedia</span></div>
+    <input type="text" id="vocabSearch" placeholder="🔍 Cari kata Jepang, romaji, atau arti Indonesia..." style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:11px 16px;font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--text);outline:none;margin-bottom:14px;transition:border 0.2s;" oninput="filterVocabSearch()" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+    <div class="topic-pills" id="vocabCats"></div>
+    <div style="font-size:0.65rem;color:var(--muted);margin-bottom:12px;letter-spacing:0.05em" id="vocabCountLabel"></div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+    <button class="next-btn" onclick="startVocabQuiz()" style="background:var(--gold);color:var(--bg);">⚡ Kuis Kosakata</button>
+  </div>
+
+  <!-- ═══ GRAMMAR ═══ -->
+  <div id="sec-grammar" class="section">
+    <div class="sec-title">文法 — Tata Bahasa</div>
+    <div class="sec-desc">Pola kalimat penting dari N5 hingga N3. Klik untuk lihat penjelasan dan contoh kalimat.</div>
+    <div class="topic-pills" id="grammarLevels"></div>
+    <div id="grammarList"></div>
+  </div>
+
+  <!-- ═══ KANJI ═══ -->
+  <div id="sec-kanji" class="section">
+    <div class="sec-title">漢字 — Kanji N5</div>
+    <div class="sec-desc">60 kanji dasar yang paling sering dipakai. Klik kartu untuk lihat detail cara baca dan contoh kata.</div>
+    <div class="score-badge">
+      <div class="score-item correct"><span class="score-num" id="kanjiLearnedCount">0</span><span class="score-lbl">Dikuasai</span></div>
+      <div class="score-divider"></div>
+      <div class="score-item"><span class="score-num">60</span><span class="score-lbl">Total</span></div>
+      <div class="score-divider"></div>
+      <div class="score-item streak"><span class="score-num" id="kanjiPercent">0%</span><span class="score-lbl">Progress</span></div>
+    </div>
+    <div class="kana-grid" id="kanjiGrid" style="grid-template-columns:repeat(auto-fill,minmax(80px,1fr))"></div>
+    <button class="next-btn" onclick="startKanjiQuiz()" style="background:var(--gold);color:var(--bg);margin-top:20px;">⚡ Kuis Kanji</button>
+  </div>
+
+  <!-- ═══ QUIZ ═══ -->
+  <div id="sec-quiz" class="section">
+    <div class="sec-title">練習 — Latihan Soal</div>
+    <div class="sec-desc">Pilih jenis kuis dan uji kemampuanmu. Setiap jawaban benar memberi XP!</div>
+    <div class="topic-pills">
+      <span class="topic-pill active" onclick="selectQuizType(this,'hiragana')">Hiragana</span>
+      <span class="topic-pill" onclick="selectQuizType(this,'katakana')">Katakana</span>
+      <span class="topic-pill" onclick="selectQuizType(this,'vocab')">Kosakata</span>
+      <span class="topic-pill" onclick="selectQuizType(this,'kanji')">Kanji</span>
+    </div>
+    <div class="score-badge" id="quizScore">
+      <div class="score-item correct"><span class="score-num" id="qCorrect">0</span><span class="score-lbl">Benar</span></div>
+      <div class="score-divider"></div>
+      <div class="score-item wrong"><span class="score-num" id="qWrong">0</span><span class="score-lbl">Salah</span></div>
+      <div class="score-divider"></div>
+      <div class="score-item streak"><span class="score-num" id="qStreak">0</span><span class="score-lbl">Streak</span></div>
+    </div>
+    <div class="quiz-box" id="quizBox">
+      <div class="quiz-prompt">
+        <span class="quiz-char" id="quizChar">あ</span>
+        <span class="quiz-hint" id="quizHint">Apa bacaan romaji dari karakter ini?</span>
+      </div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+    </div>
+    <button class="next-btn" id="nextQuizBtn" onclick="loadQuiz()" style="display:none;">Soal Berikutnya →</button>
+  </div>
+
+  <!-- ═══ AI SENSEI ═══ -->
+  <div id="sec-ai" class="section">
+    <div class="sec-title">先生 — Sensei AI</div>
+    <div class="sec-desc">Berlatih percakapan dengan Sensei AI. Tanya apapun tentang bahasa Jepang — grammar, kosakata, atau minta diajari topik tertentu!</div>
+    <div class="topic-pills" id="chatTopics">
+      <span class="topic-pill" onclick="sendQuickMsg('Ajari saya cara memperkenalkan diri dalam bahasa Jepang')">Perkenalan diri</span>
+      <span class="topic-pill" onclick="sendQuickMsg('Apa perbedaan は dan が dalam bahasa Jepang?')">は vs が</span>
+      <span class="topic-pill" onclick="sendQuickMsg('Ajari saya menghitung 1-10 dalam bahasa Jepang')">Angka 1-10</span>
+      <span class="topic-pill" onclick="sendQuickMsg('Bagaimana cara memesan makanan di restoran dalam bahasa Jepang?')">Pesan makanan</span>
+      <span class="topic-pill" onclick="sendQuickMsg('Apa itu keigo dan kapan digunakan?')">Keigo</span>
+      <span class="topic-pill" onclick="sendQuickMsg('Berikan saya 5 kosakata N5 yang paling penting')">Kosakata N5</span>
+      <span class="topic-pill" onclick="sendQuickMsg('Bagaimana cara mengatakan jam dan waktu dalam bahasa Jepang?')">Menyebut jam</span>
+      <span class="topic-pill" onclick="sendQuickMsg('Ajari saya percakapan di toko atau supermarket dalam bahasa Jepang')">Belanja</span>
+      <span class="topic-pill" onclick="sendQuickMsg('Apa perbedaan に dan で dalam bahasa Jepang?')">に vs で</span>
+      <span class="topic-pill" onclick="sendQuickMsg('Bagaimana cara mengungkapkan perasaan dalam bahasa Jepang?')">Perasaan</span>
+      <span class="topic-pill" onclick="sendQuickMsg('Ajari saya cara meminta tolong dalam bahasa Jepang dengan sopan')">Meminta tolong</span>
+      <span class="topic-pill" onclick="sendQuickMsg('Apa tips belajar bahasa Jepang yang efektif untuk pemula?')">Tips belajar</span>
+    </div>
+    <div class="chat-wrap">
+      <div class="chat-header">
+        <div class="chat-avatar">先</div>
+        <div><div class="chat-name">Sensei Yuki</div><div class="chat-status">● Online — siap mengajar</div></div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg ai">
+          <div class="msg-bubble">
+            <span class="msg-jp">こんにちは！</span>
+            Halo! Saya Sensei Yuki, guru AI bahasa Jepangmu. Tanya apa saja — grammar, kosakata, cara pengucapan, atau minta contoh percakapan. がんばって！ 🎌
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chatInput" placeholder="Ketik pertanyaan atau kalimat bahasa Jepang..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chat-send" id="chatSendBtn" onclick="sendChat()">送る Kirim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ROADMAP ═══ -->
+  <div id="sec-roadmap" class="section">
+    <div class="sec-title">道 — Roadmap Belajar</div>
+    <div class="sec-desc">Ikuti jalur belajar ini secara berurutan. Setiap tahap membuka tahap berikutnya. Klik tugas untuk langsung belajar!</div>
+
+    <!-- Level Banner -->
+    <div class="rm-level-banner" id="rmLevelBanner">
+      <div class="rm-level-jp" id="rmLevelJP">初</div>
+      <div class="rm-level-info">
+        <div class="rm-level-name" id="rmLevelName">Pemula Mutlak</div>
+        <div class="rm-level-tip" id="rmLevelTip">Mulai dari sini! Fokus menghafal Hiragana dulu sebelum lanjut ke materi berikutnya.</div>
+      </div>
+    </div>
+
+    <!-- Overall Progress -->
+    <div class="rm-overall">
+      <div class="rm-overall-title">PROGRES KESELURUHAN</div>
+      <div class="rm-overall-stats">
+        <div class="rm-stat"><span class="rm-stat-num" id="rmDoneTasks" style="color:var(--teal)">0</span><span class="rm-stat-lbl">Selesai</span></div>
+        <div class="rm-stat"><span class="rm-stat-num" id="rmTotalTasks" style="color:var(--muted)">0</span><span class="rm-stat-lbl">Total Tugas</span></div>
+        <div class="rm-stat"><span class="rm-stat-num" id="rmDoneStages" style="color:var(--gold)">0</span><span class="rm-stat-lbl">Tahap Selesai</span></div>
+        <div class="rm-stat"><span class="rm-stat-num" id="rmPct" style="color:var(--red)">0%</span><span class="rm-stat-lbl">Completed</span></div>
+      </div>
+      <div class="rm-bar-wrap"><div class="rm-bar-fill" id="rmBarFill" style="width:0%"></div></div>
+
+      <!-- Milestone badges -->
+      <div class="rm-milestones" id="rmMilestones"></div>
+    </div>
+
+    <!-- Roadmap stages -->
+    <div class="roadmap-wrap">
+      <div class="roadmap-line"></div>
+      <div id="rmStageList"></div>
+    </div>
+  </div>
+
+  <!-- ═══ PROGRESS ═══ -->
+  <div id="sec-progress" class="section">
+    <div class="sec-title">進歩 — Progres Belajar</div>
+    <div class="sec-desc">Pantau perjalanan belajarmu. Konsistensi adalah kunci.</div>
+    <div class="prog-grid" id="progGrid"></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;">
+      <div style="font-size:0.65rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:14px;">AKTIVITAS 30 HARI TERAKHIR</div>
+      <div class="streak-calendar" id="streakCal"></div>
+    </div>
+    <button class="next-btn" onclick="resetProgress()" style="background:var(--bg3);color:var(--muted);border:1px solid var(--border);">⚠ Reset Progress</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="kanaModal" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <span class="modal-char" id="modalChar"></span>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-detail" id="modalDetail"></div>
+    <button class="modal-close" onclick="closeModal()">Tutup</button>
+    <button class="next-btn" onclick="markLearned()" style="margin-top:10px;background:var(--teal);" id="modalLearnBtn">✓ Tandai Sudah Tahu</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+
+const HIRAGANA = [
+  {c:'あ',r:'a',ex:'あお (ao) = biru'},{c:'い',r:'i',ex:'いえ (ie) = rumah'},{c:'う',r:'u',ex:'うみ (umi) = laut'},{c:'え',r:'e',ex:'えき (eki) = stasiun'},{c:'お',r:'o',ex:'おかあさん (okaasan) = ibu'},
+  {c:'か',r:'ka',ex:'かみ (kami) = kertas/rambut'},{c:'き',r:'ki',ex:'きれい (kirei) = cantik'},{c:'く',r:'ku',ex:'くるま (kuruma) = mobil'},{c:'け',r:'ke',ex:'けむり (kemuri) = asap'},{c:'こ',r:'ko',ex:'こども (kodomo) = anak'},
+  {c:'さ',r:'sa',ex:'さくら (sakura) = bunga sakura'},{c:'し',r:'shi',ex:'しろ (shiro) = putih'},{c:'す',r:'su',ex:'すし (sushi) = sushi'},{c:'せ',r:'se',ex:'せんせい (sensei) = guru'},{c:'そ',r:'so',ex:'そら (sora) = langit'},
+  {c:'た',r:'ta',ex:'たべる (taberu) = makan'},{c:'ち',r:'chi',ex:'ちかてつ (chikatetsu) = MRT'},{c:'つ',r:'tsu',ex:'つき (tsuki) = bulan'},{c:'て',r:'te',ex:'てがみ (tegami) = surat'},{c:'と',r:'to',ex:'とけい (tokei) = jam'},
+  {c:'な',r:'na',ex:'なまえ (namae) = nama'},{c:'に',r:'ni',ex:'にほん (nihon) = Jepang'},{c:'ぬ',r:'nu',ex:'ぬの (nuno) = kain'},{c:'ね',r:'ne',ex:'ねこ (neko) = kucing'},{c:'の',r:'no',ex:'のみもの (nomimono) = minuman'},
+  {c:'は',r:'ha',ex:'はな (hana) = bunga/hidung'},{c:'ひ',r:'hi',ex:'ひと (hito) = orang'},{c:'ふ',r:'fu',ex:'ふゆ (fuyu) = musim dingin'},{c:'へ',r:'he',ex:'へや (heya) = kamar'},{c:'ほ',r:'ho',ex:'ほん (hon) = buku'},
+  {c:'ま',r:'ma',ex:'まち (machi) = kota'},{c:'み',r:'mi',ex:'みず (mizu) = air'},{c:'む',r:'mu',ex:'むし (mushi) = serangga'},{c:'め',r:'me',ex:'め (me) = mata'},{c:'も',r:'mo',ex:'もり (mori) = hutan'},
+  {c:'や',r:'ya',ex:'やま (yama) = gunung'},{c:'ゆ',r:'yu',ex:'ゆき (yuki) = salju'},{c:'よ',r:'yo',ex:'よる (yoru) = malam'},
+  {c:'ら',r:'ra',ex:'らいねん (rainen) = tahun depan'},{c:'り',r:'ri',ex:'りんご (ringo) = apel'},{c:'る',r:'ru',ex:'るす (rusu) = tidak ada di rumah'},{c:'れ',r:'re',ex:'れきし (rekishi) = sejarah'},{c:'ろ',r:'ro',ex:'ろうか (rouka) = koridor'},
+  {c:'わ',r:'wa',ex:'わたし (watashi) = saya'},{c:'を',r:'wo',ex:'を = partikel objek'},{c:'ん',r:'n',ex:'にほん (nihon) = Jepang'}
+];
+
+const KATAKANA = [
+  {c:'ア',r:'a',ex:'アイスクリーム = es krim'},{c:'イ',r:'i',ex:'イギリス = Inggris'},{c:'ウ',r:'u',ex:'ウイルス = virus'},{c:'エ',r:'e',ex:'エレベーター = lift'},{c:'オ',r:'o',ex:'オレンジ = jeruk'},
+  {c:'カ',r:'ka',ex:'カメラ = kamera'},{c:'キ',r:'ki',ex:'キロ = kilo'},{c:'ク',r:'ku',ex:'クラス = kelas'},{c:'ケ',r:'ke',ex:'ケーキ = kue'},{c:'コ',r:'ko',ex:'コーヒー = kopi'},
+  {c:'サ',r:'sa',ex:'サッカー = sepak bola'},{c:'シ',r:'shi',ex:'シャツ = kemeja'},{c:'ス',r:'su',ex:'スポーツ = olahraga'},{c:'セ',r:'se',ex:'セール = sale/diskon'},{c:'ソ',r:'so',ex:'ソファ = sofa'},
+  {c:'タ',r:'ta',ex:'タクシー = taksi'},{c:'チ',r:'chi',ex:'チョコレート = coklat'},{c:'ツ',r:'tsu',ex:'ツアー = tur'},{c:'テ',r:'te',ex:'テレビ = televisi'},{c:'ト',r:'to',ex:'トイレ = toilet'},
+  {c:'ナ',r:'na',ex:'ナイフ = pisau'},{c:'ニ',r:'ni',ex:'ニュース = berita'},{c:'ヌ',r:'nu',ex:'ヌードル = mie'},{c:'ネ',r:'ne',ex:'ネクタイ = dasi'},{c:'ノ',r:'no',ex:'ノート = buku catatan'},
+  {c:'ハ',r:'ha',ex:'ハンバーガー = hamburger'},{c:'ヒ',r:'hi',ex:'ヒーロー = pahlawan'},{c:'フ',r:'fu',ex:'フランス = Perancis'},{c:'ヘ',r:'he',ex:'ヘルメット = helm'},{c:'ホ',r:'ho',ex:'ホテル = hotel'},
+  {c:'マ',r:'ma',ex:'マンガ = manga/komik'},{c:'ミ',r:'mi',ex:'ミルク = susu'},{c:'ム',r:'mu',ex:'ムービー = film'},{c:'メ',r:'me',ex:'メニュー = menu'},{c:'モ',r:'mo',ex:'モデル = model'},
+  {c:'ヤ',r:'ya',ex:'ヤード = yard'},{c:'ユ',r:'yu',ex:'ユーモア = humor'},{c:'ヨ',r:'yo',ex:'ヨーロッパ = Eropa'},
+  {c:'ラ',r:'ra',ex:'ラーメン = ramen'},{c:'リ',r:'ri',ex:'リモコン = remote'},{c:'ル',r:'ru',ex:'ルール = aturan'},{c:'レ',r:'re',ex:'レストラン = restoran'},{c:'ロ',r:'ro',ex:'ロボット = robot'},
+  {c:'ワ',r:'wa',ex:'ワイン = wine'},{c:'ヲ',r:'wo',ex:'ヲ = partikel objek'},{c:'ン',r:'n',ex:'アンパン = roti isi kacang'}
+];
+
+const VOCAB_DATA = {
+  'Sapaan': [
+    {jp:'おはよう',rom:'ohayou',id:'selamat pagi (informal)'},
+    {jp:'おはようございます',rom:'ohayou gozaimasu',id:'selamat pagi (formal)'},
+    {jp:'こんにちは',rom:'konnichiwa',id:'halo / selamat siang'},
+    {jp:'こんばんは',rom:'konbanwa',id:'selamat malam'},
+    {jp:'おやすみなさい',rom:'oyasuminasai',id:'selamat tidur'},
+    {jp:'さようなら',rom:'sayounara',id:'selamat tinggal (resmi)'},
+    {jp:'またね',rom:'mata ne',id:'sampai jumpa (kasual)'},
+    {jp:'またあした',rom:'mata ashita',id:'sampai jumpa besok'},
+    {jp:'ありがとう',rom:'arigatou',id:'terima kasih'},
+    {jp:'ありがとうございます',rom:'arigatou gozaimasu',id:'terima kasih (formal)'},
+    {jp:'どういたしまして',rom:'dou itashimashite',id:'sama-sama'},
+    {jp:'すみません',rom:'sumimasen',id:'permisi / maaf'},
+    {jp:'ごめんなさい',rom:'gomen nasai',id:'maaf sekali'},
+    {jp:'はじめまして',rom:'hajimemashite',id:'senang berkenalan'},
+    {jp:'よろしくおねがいします',rom:'yoroshiku onegaishimasu',id:'mohon bimbingannya'},
+    {jp:'おげんきですか',rom:'ogenki desu ka',id:'apa kabar?'},
+    {jp:'げんきです',rom:'genki desu',id:'saya baik-baik saja'},
+    {jp:'いただきます',rom:'itadakimasu',id:'selamat makan (sebelum makan)'},
+    {jp:'ごちそうさま',rom:'gochisousama',id:'terima kasih atas makanannya'},
+    {jp:'いってきます',rom:'itte kimasu',id:'saya berangkat'},
+    {jp:'いってらっしゃい',rom:'itterasshai',id:'hati-hati di jalan'},
+    {jp:'ただいま',rom:'tadaima',id:'saya sudah pulang'},
+    {jp:'おかえり',rom:'okaeri',id:'selamat datang (pulang)'},
+    {jp:'そうですか',rom:'sou desu ka',id:'oh begitu / benarkah?'},
+    {jp:'なるほど',rom:'naruhodo',id:'saya mengerti / oh begitu'},
+    {jp:'ちょっとまって',rom:'chotto matte',id:'tunggu sebentar'},
+    {jp:'わかりました',rom:'wakarimashita',id:'saya mengerti'},
+    {jp:'わかりません',rom:'wakarimasen',id:'saya tidak mengerti'},
+    {jp:'もういちどおねがいします',rom:'mou ichido onegaishimasu',id:'tolong ulangi sekali lagi'},
+  ],
+  'Angka': [
+    {jp:'ゼロ・れい',rom:'zero / rei',id:'nol (0)'},
+    {jp:'いち',rom:'ichi',id:'satu (1)'},
+    {jp:'に',rom:'ni',id:'dua (2)'},
+    {jp:'さん',rom:'san',id:'tiga (3)'},
+    {jp:'し・よん',rom:'shi / yon',id:'empat (4)'},
+    {jp:'ご',rom:'go',id:'lima (5)'},
+    {jp:'ろく',rom:'roku',id:'enam (6)'},
+    {jp:'しち・なな',rom:'shichi / nana',id:'tujuh (7)'},
+    {jp:'はち',rom:'hachi',id:'delapan (8)'},
+    {jp:'く・きゅう',rom:'ku / kyuu',id:'sembilan (9)'},
+    {jp:'じゅう',rom:'juu',id:'sepuluh (10)'},
+    {jp:'じゅういち',rom:'juuichi',id:'sebelas (11)'},
+    {jp:'じゅうに',rom:'juuni',id:'dua belas (12)'},
+    {jp:'にじゅう',rom:'nijuu',id:'dua puluh (20)'},
+    {jp:'さんじゅう',rom:'sanjuu',id:'tiga puluh (30)'},
+    {jp:'よんじゅう',rom:'yonjuu',id:'empat puluh (40)'},
+    {jp:'ごじゅう',rom:'gojuu',id:'lima puluh (50)'},
+    {jp:'ひゃく',rom:'hyaku',id:'seratus (100)'},
+    {jp:'にひゃく',rom:'nihyaku',id:'dua ratus (200)'},
+    {jp:'せん',rom:'sen',id:'seribu (1.000)'},
+    {jp:'まん',rom:'man',id:'sepuluh ribu (10.000)'},
+    {jp:'じゅうまん',rom:'juuman',id:'seratus ribu (100.000)'},
+    {jp:'ひゃくまん',rom:'hyakuman',id:'satu juta (1.000.000)'},
+    {jp:'なんばん',rom:'nanban',id:'nomor berapa?'},
+    {jp:'なんにん',rom:'nannin',id:'berapa orang?'},
+    {jp:'いくつ',rom:'ikutsu',id:'berapa banyak?'},
+    {jp:'いくら',rom:'ikura',id:'berapa harganya?'},
+  ],
+  'Waktu': [
+    {jp:'いま',rom:'ima',id:'sekarang'},
+    {jp:'きょう',rom:'kyou',id:'hari ini'},
+    {jp:'あした',rom:'ashita',id:'besok'},
+    {jp:'あさって',rom:'asatte',id:'lusa'},
+    {jp:'きのう',rom:'kinou',id:'kemarin'},
+    {jp:'おととい',rom:'ototoi',id:'dua hari lalu'},
+    {jp:'まいにち',rom:'mainichi',id:'setiap hari'},
+    {jp:'まいあさ',rom:'maiasa',id:'setiap pagi'},
+    {jp:'まいばん',rom:'maiban',id:'setiap malam'},
+    {jp:'あさ',rom:'asa',id:'pagi'},
+    {jp:'ひる',rom:'hiru',id:'siang'},
+    {jp:'よる',rom:'yoru',id:'malam'},
+    {jp:'こんしゅう',rom:'konshuu',id:'minggu ini'},
+    {jp:'らいしゅう',rom:'raishuu',id:'minggu depan'},
+    {jp:'せんしゅう',rom:'senshuu',id:'minggu lalu'},
+    {jp:'こんげつ',rom:'kongetsu',id:'bulan ini'},
+    {jp:'らいげつ',rom:'raigetsu',id:'bulan depan'},
+    {jp:'ことし',rom:'kotoshi',id:'tahun ini'},
+    {jp:'らいねん',rom:'rainen',id:'tahun depan'},
+    {jp:'きょねん',rom:'kyonen',id:'tahun lalu'},
+    {jp:'げつようび',rom:'getsuyoubi',id:'Hari Senin'},
+    {jp:'かようび',rom:'kayoubi',id:'Hari Selasa'},
+    {jp:'すいようび',rom:'suiyoubi',id:'Hari Rabu'},
+    {jp:'もくようび',rom:'mokuyoubi',id:'Hari Kamis'},
+    {jp:'きんようび',rom:'kinyoubi',id:'Hari Jumat'},
+    {jp:'どようび',rom:'doyoubi',id:'Hari Sabtu'},
+    {jp:'にちようび',rom:'nichiyoubi',id:'Hari Minggu'},
+    {jp:'いちがつ',rom:'ichigatsu',id:'Januari'},
+    {jp:'にがつ',rom:'nigatsu',id:'Februari'},
+    {jp:'さんがつ',rom:'sangatsu',id:'Maret'},
+    {jp:'しがつ',rom:'shigatsu',id:'April'},
+    {jp:'ごがつ',rom:'gogatsu',id:'Mei'},
+    {jp:'ろくがつ',rom:'rokugatsu',id:'Juni'},
+    {jp:'しちがつ',rom:'shichigatsu',id:'Juli'},
+    {jp:'はちがつ',rom:'hachigatsu',id:'Agustus'},
+    {jp:'くがつ',rom:'kugatsu',id:'September'},
+    {jp:'じゅうがつ',rom:'juugatsu',id:'Oktober'},
+    {jp:'じゅういちがつ',rom:'juuichigatsu',id:'November'},
+    {jp:'じゅうにがつ',rom:'juunigatsu',id:'Desember'},
+    {jp:'なんじ',rom:'nanji',id:'jam berapa?'},
+    {jp:'はん',rom:'han',id:'setengah (30 menit)'},
+    {jp:'ごぜん',rom:'gozen',id:'pagi hari (AM)'},
+    {jp:'ごご',rom:'gogo',id:'sore hari (PM)'},
+    {jp:'じかん',rom:'jikan',id:'waktu / jam (durasi)'},
+    {jp:'ふん・ぷん',rom:'fun / pun',id:'menit'},
+    {jp:'はる',rom:'haru',id:'musim semi'},
+    {jp:'なつ',rom:'natsu',id:'musim panas'},
+    {jp:'あき',rom:'aki',id:'musim gugur'},
+    {jp:'ふゆ',rom:'fuyu',id:'musim dingin'},
+  ],
+  'Makanan': [
+    {jp:'ごはん',rom:'gohan',id:'nasi / makan'},
+    {jp:'パン',rom:'pan',id:'roti'},
+    {jp:'めん',rom:'men',id:'mie'},
+    {jp:'みず',rom:'mizu',id:'air'},
+    {jp:'おちゃ',rom:'ocha',id:'teh Jepang'},
+    {jp:'こうちゃ',rom:'koucha',id:'teh biasa'},
+    {jp:'コーヒー',rom:'koohii',id:'kopi'},
+    {jp:'ジュース',rom:'juusu',id:'jus'},
+    {jp:'ぎゅうにゅう',rom:'gyuunyuu',id:'susu sapi'},
+    {jp:'さかな',rom:'sakana',id:'ikan'},
+    {jp:'にく',rom:'niku',id:'daging'},
+    {jp:'とりにく',rom:'toriniku',id:'daging ayam'},
+    {jp:'ぶたにく',rom:'butaniku',id:'daging babi'},
+    {jp:'ぎゅうにく',rom:'gyuuniku',id:'daging sapi'},
+    {jp:'たまご',rom:'tamago',id:'telur'},
+    {jp:'やさい',rom:'yasai',id:'sayuran'},
+    {jp:'くだもの',rom:'kudamono',id:'buah-buahan'},
+    {jp:'りんご',rom:'ringo',id:'apel'},
+    {jp:'みかん',rom:'mikan',id:'jeruk mandarin'},
+    {jp:'バナナ',rom:'banana',id:'pisang'},
+    {jp:'いちご',rom:'ichigo',id:'stroberi'},
+    {jp:'すいか',rom:'suika',id:'semangka'},
+    {jp:'にんじん',rom:'ninjin',id:'wortel'},
+    {jp:'たまねぎ',rom:'tamanegi',id:'bawang bombay'},
+    {jp:'じゃがいも',rom:'jagaimo',id:'kentang'},
+    {jp:'とまと',rom:'tomato',id:'tomat'},
+    {jp:'とうふ',rom:'toufu',id:'tahu'},
+    {jp:'すし',rom:'sushi',id:'sushi'},
+    {jp:'ラーメン',rom:'raamen',id:'ramen'},
+    {jp:'てんぷら',rom:'tenpura',id:'tempura'},
+    {jp:'カレー',rom:'karee',id:'kari Jepang'},
+    {jp:'おべんとう',rom:'obentou',id:'bekal / bento'},
+    {jp:'おかし',rom:'okashi',id:'kue / snack'},
+    {jp:'ケーキ',rom:'keeki',id:'kue tart'},
+    {jp:'アイスクリーム',rom:'aisu kuriimu',id:'es krim'},
+    {jp:'チョコレート',rom:'chokoreeto',id:'cokelat'},
+    {jp:'おいしい',rom:'oishii',id:'enak / lezat'},
+    {jp:'まずい',rom:'mazui',id:'tidak enak'},
+    {jp:'あまい',rom:'amai',id:'manis'},
+    {jp:'からい',rom:'karai',id:'pedas'},
+    {jp:'しょっぱい',rom:'shoppai',id:'asin'},
+    {jp:'すっぱい',rom:'suppai',id:'asam'},
+    {jp:'にがい',rom:'nigai',id:'pahit'},
+    {jp:'あさごはん',rom:'asagohan',id:'sarapan'},
+    {jp:'ひるごはん',rom:'hirugohan',id:'makan siang'},
+    {jp:'ばんごはん',rom:'bangohan',id:'makan malam'},
+  ],
+  'Keluarga': [
+    {jp:'かぞく',rom:'kazoku',id:'keluarga'},
+    {jp:'りょうしん',rom:'ryoushin',id:'orang tua'},
+    {jp:'おとうさん',rom:'otousan',id:'ayah (panggilan)'},
+    {jp:'おかあさん',rom:'okaasan',id:'ibu (panggilan)'},
+    {jp:'ちち',rom:'chichi',id:'ayah (bicara ke orang lain)'},
+    {jp:'はは',rom:'haha',id:'ibu (bicara ke orang lain)'},
+    {jp:'おにいさん',rom:'oniisan',id:'kakak laki-laki'},
+    {jp:'おねえさん',rom:'oneesan',id:'kakak perempuan'},
+    {jp:'あに',rom:'ani',id:'kakak laki-laki (milik sendiri)'},
+    {jp:'あね',rom:'ane',id:'kakak perempuan (milik sendiri)'},
+    {jp:'おとうと',rom:'otouto',id:'adik laki-laki'},
+    {jp:'いもうと',rom:'imouto',id:'adik perempuan'},
+    {jp:'おじいさん',rom:'ojiisan',id:'kakek'},
+    {jp:'おばあさん',rom:'obaasan',id:'nenek'},
+    {jp:'おじさん',rom:'ojisan',id:'paman'},
+    {jp:'おばさん',rom:'obasan',id:'bibi'},
+    {jp:'こども',rom:'kodomo',id:'anak-anak'},
+    {jp:'むすこ',rom:'musuko',id:'anak laki-laki'},
+    {jp:'むすめ',rom:'musume',id:'anak perempuan'},
+    {jp:'きょうだい',rom:'kyoudai',id:'saudara kandung'},
+    {jp:'ともだち',rom:'tomodachi',id:'teman'},
+    {jp:'せんぱい',rom:'senpai',id:'senior / kakak kelas'},
+    {jp:'こうはい',rom:'kouhai',id:'junior / adik kelas'},
+    {jp:'しんせき',rom:'shinseki',id:'kerabat / saudara jauh'},
+    {jp:'りこん',rom:'rikon',id:'cerai'},
+    {jp:'けっこん',rom:'kekkon',id:'pernikahan'},
+  ],
+  'Tempat': [
+    {jp:'ここ',rom:'koko',id:'di sini'},
+    {jp:'そこ',rom:'soko',id:'di situ'},
+    {jp:'あそこ',rom:'asoko',id:'di sana'},
+    {jp:'どこ',rom:'doko',id:'di mana?'},
+    {jp:'がっこう',rom:'gakkou',id:'sekolah'},
+    {jp:'だいがく',rom:'daigaku',id:'universitas'},
+    {jp:'えき',rom:'eki',id:'stasiun'},
+    {jp:'びょういん',rom:'byouin',id:'rumah sakit'},
+    {jp:'ぎんこう',rom:'ginkou',id:'bank'},
+    {jp:'としょかん',rom:'toshokan',id:'perpustakaan'},
+    {jp:'スーパー',rom:'suupaa',id:'supermarket'},
+    {jp:'デパート',rom:'depaato',id:'department store'},
+    {jp:'コンビニ',rom:'konbini',id:'minimarket'},
+    {jp:'レストラン',rom:'resutoran',id:'restoran'},
+    {jp:'ホテル',rom:'hoteru',id:'hotel'},
+    {jp:'いえ・うち',rom:'ie / uchi',id:'rumah'},
+    {jp:'へや',rom:'heya',id:'kamar'},
+    {jp:'にわ',rom:'niwa',id:'halaman / kebun'},
+    {jp:'こうえん',rom:'kouen',id:'taman'},
+    {jp:'みせ',rom:'mise',id:'toko'},
+    {jp:'ゆうびんきょく',rom:'yuubinkyoku',id:'kantor pos'},
+    {jp:'けいさつ',rom:'keisatsu',id:'kantor polisi'},
+    {jp:'くうこう',rom:'kuukou',id:'bandara'},
+    {jp:'みなと',rom:'minato',id:'pelabuhan'},
+    {jp:'まち',rom:'machi',id:'kota / kawasan'},
+    {jp:'むら',rom:'mura',id:'desa'},
+    {jp:'くに',rom:'kuni',id:'negara'},
+    {jp:'にほん',rom:'nihon',id:'Jepang'},
+    {jp:'うえ',rom:'ue',id:'atas / di atas'},
+    {jp:'した',rom:'shita',id:'bawah / di bawah'},
+    {jp:'みぎ',rom:'migi',id:'kanan'},
+    {jp:'ひだり',rom:'hidari',id:'kiri'},
+    {jp:'まえ',rom:'mae',id:'depan'},
+    {jp:'うしろ',rom:'ushiro',id:'belakang'},
+    {jp:'なか',rom:'naka',id:'dalam / di dalam'},
+    {jp:'そと',rom:'soto',id:'luar / di luar'},
+    {jp:'となり',rom:'tonari',id:'di sebelah'},
+    {jp:'ちかく',rom:'chikaku',id:'dekat / di dekat'},
+    {jp:'だいどころ',rom:'daidokoro',id:'dapur'},
+    {jp:'リビング',rom:'ribingu',id:'ruang tamu'},
+    {jp:'トイレ',rom:'toire',id:'toilet'},
+    {jp:'おふろ',rom:'ofuro',id:'kamar mandi (bak)'},
+  ],
+  'Transportasi': [
+    {jp:'くるま',rom:'kuruma',id:'mobil'},
+    {jp:'でんしゃ',rom:'densha',id:'kereta listrik'},
+    {jp:'バス',rom:'basu',id:'bus'},
+    {jp:'タクシー',rom:'takushii',id:'taksi'},
+    {jp:'じてんしゃ',rom:'jitensha',id:'sepeda'},
+    {jp:'オートバイ',rom:'ootobai',id:'motor'},
+    {jp:'ひこうき',rom:'hikouki',id:'pesawat terbang'},
+    {jp:'ふね',rom:'fune',id:'kapal'},
+    {jp:'ちかてつ',rom:'chikatetsu',id:'kereta bawah tanah (MRT)'},
+    {jp:'しんかんせん',rom:'shinkansen',id:'kereta cepat Shinkansen'},
+    {jp:'みち',rom:'michi',id:'jalan'},
+    {jp:'はし',rom:'hashi',id:'jembatan'},
+    {jp:'こうさてん',rom:'kousaten',id:'persimpangan'},
+    {jp:'しんごう',rom:'shingou',id:'lampu lalu lintas'},
+    {jp:'きっぷ',rom:'kippu',id:'tiket'},
+    {jp:'えき',rom:'eki',id:'stasiun'},
+    {jp:'ちず',rom:'chizu',id:'peta'},
+    {jp:'のる',rom:'noru',id:'naik (kendaraan)'},
+    {jp:'おりる',rom:'oriru',id:'turun (kendaraan)'},
+    {jp:'あるく',rom:'aruku',id:'berjalan kaki'},
+    {jp:'はしる',rom:'hashiru',id:'berlari'},
+    {jp:'うんてんする',rom:'unten suru',id:'mengemudi'},
+  ],
+  'Kata Kerja': [
+    {jp:'たべる',rom:'taberu',id:'makan'},
+    {jp:'のむ',rom:'nomu',id:'minum'},
+    {jp:'みる',rom:'miru',id:'melihat / menonton'},
+    {jp:'きく',rom:'kiku',id:'mendengar / bertanya'},
+    {jp:'はなす',rom:'hanasu',id:'berbicara'},
+    {jp:'かく',rom:'kaku',id:'menulis / menggambar'},
+    {jp:'よむ',rom:'yomu',id:'membaca'},
+    {jp:'いく',rom:'iku',id:'pergi'},
+    {jp:'くる',rom:'kuru',id:'datang'},
+    {jp:'かえる',rom:'kaeru',id:'pulang / kembali'},
+    {jp:'おきる',rom:'okiru',id:'bangun tidur'},
+    {jp:'ねる',rom:'neru',id:'tidur'},
+    {jp:'する',rom:'suru',id:'melakukan'},
+    {jp:'ある',rom:'aru',id:'ada (benda mati)'},
+    {jp:'いる',rom:'iru',id:'ada (makhluk hidup)'},
+    {jp:'かう',rom:'kau',id:'membeli'},
+    {jp:'うる',rom:'uru',id:'menjual'},
+    {jp:'あう',rom:'au',id:'bertemu'},
+    {jp:'わかる',rom:'wakaru',id:'mengerti / memahami'},
+    {jp:'おしえる',rom:'oshieru',id:'mengajar / memberitahu'},
+    {jp:'ならう',rom:'narau',id:'belajar dari seseorang'},
+    {jp:'べんきょうする',rom:'benkyou suru',id:'belajar'},
+    {jp:'はたらく',rom:'hataraku',id:'bekerja'},
+    {jp:'やすむ',rom:'yasumu',id:'beristirahat / libur'},
+    {jp:'あそぶ',rom:'asobu',id:'bermain'},
+    {jp:'あるく',rom:'aruku',id:'berjalan kaki'},
+    {jp:'はしる',rom:'hashiru',id:'berlari'},
+    {jp:'のる',rom:'noru',id:'naik kendaraan'},
+    {jp:'おりる',rom:'oriru',id:'turun kendaraan'},
+    {jp:'あける',rom:'akeru',id:'membuka'},
+    {jp:'しめる',rom:'shimeru',id:'menutup'},
+    {jp:'つける',rom:'tsukeru',id:'menyalakan'},
+    {jp:'けす',rom:'kesu',id:'mematikan / menghapus'},
+    {jp:'もつ',rom:'motsu',id:'memegang / membawa'},
+    {jp:'おく',rom:'oku',id:'meletakkan'},
+    {jp:'とる',rom:'toru',id:'mengambil / memotret'},
+    {jp:'あげる',rom:'ageru',id:'memberikan'},
+    {jp:'もらう',rom:'morau',id:'menerima'},
+    {jp:'かりる',rom:'kariru',id:'meminjam'},
+    {jp:'かす',rom:'kasu',id:'meminjamkan'},
+    {jp:'まつ',rom:'matsu',id:'menunggu'},
+    {jp:'つかう',rom:'tsukau',id:'menggunakan / memakai'},
+    {jp:'しる',rom:'shiru',id:'mengetahui'},
+    {jp:'おもう',rom:'omou',id:'berpikir / merasa'},
+    {jp:'きめる',rom:'kimeru',id:'memutuskan'},
+    {jp:'はじめる',rom:'hajimeru',id:'memulai'},
+    {jp:'おわる',rom:'owaru',id:'selesai / berakhir'},
+    {jp:'できる',rom:'dekiru',id:'bisa / mampu'},
+    {jp:'でる',rom:'deru',id:'keluar / muncul'},
+    {jp:'はいる',rom:'hairu',id:'masuk'},
+    {jp:'つかれる',rom:'tsukareru',id:'kelelahan'},
+    {jp:'なる',rom:'naru',id:'menjadi'},
+    {jp:'わすれる',rom:'wasureru',id:'lupa'},
+    {jp:'おぼえる',rom:'oboeru',id:'mengingat / menghafal'},
+    {jp:'あらう',rom:'arau',id:'mencuci'},
+    {jp:'きる',rom:'kiru',id:'memakai pakaian'},
+    {jp:'うたう',rom:'utau',id:'bernyanyi'},
+    {jp:'つくる',rom:'tsukuru',id:'membuat / memasak'},
+    {jp:'でんわする',rom:'denwa suru',id:'menelepon'},
+    {jp:'およぐ',rom:'oyogu',id:'berenang'},
+    {jp:'とぶ',rom:'tobu',id:'terbang / melompat'},
+    {jp:'こたえる',rom:'kotaeru',id:'menjawab'},
+    {jp:'きをつける',rom:'ki wo tsukeru',id:'berhati-hati'},
+    {jp:'もどる',rom:'modoru',id:'kembali / balik'},
+    {jp:'たすける',rom:'tasukeru',id:'menolong'},
+    {jp:'えらぶ',rom:'erabu',id:'memilih'},
+    {jp:'しらべる',rom:'shiraberu',id:'menyelidiki / mencari tahu'},
+    {jp:'れんしゅうする',rom:'renshuu suru',id:'berlatih'},
+    {jp:'そうじする',rom:'souji suru',id:'bersih-bersih'},
+    {jp:'せんたくする',rom:'sentaku suru',id:'mencuci pakaian'},
+    {jp:'りょこうする',rom:'ryokou suru',id:'bepergian / wisata'},
+  ],
+  'Kata Sifat': [
+    {jp:'おおきい',rom:'ookii',id:'besar'},
+    {jp:'ちいさい',rom:'chiisai',id:'kecil'},
+    {jp:'たかい',rom:'takai',id:'tinggi / mahal'},
+    {jp:'ひくい',rom:'hikui',id:'rendah'},
+    {jp:'やすい',rom:'yasui',id:'murah'},
+    {jp:'ながい',rom:'nagai',id:'panjang'},
+    {jp:'みじかい',rom:'mijikai',id:'pendek'},
+    {jp:'あたらしい',rom:'atarashii',id:'baru'},
+    {jp:'ふるい',rom:'furui',id:'lama / tua (benda)'},
+    {jp:'いい・よい',rom:'ii / yoi',id:'bagus / baik'},
+    {jp:'わるい',rom:'warui',id:'buruk / jelek'},
+    {jp:'おおい',rom:'ooi',id:'banyak'},
+    {jp:'すくない',rom:'sukunai',id:'sedikit'},
+    {jp:'おもい',rom:'omoi',id:'berat'},
+    {jp:'かるい',rom:'karui',id:'ringan'},
+    {jp:'あつい',rom:'atsui',id:'panas'},
+    {jp:'つめたい',rom:'tsumetai',id:'dingin (sentuhan)'},
+    {jp:'さむい',rom:'samui',id:'dingin (cuaca)'},
+    {jp:'あたたかい',rom:'atatakai',id:'hangat'},
+    {jp:'むずかしい',rom:'muzukashii',id:'sulit / susah'},
+    {jp:'やさしい',rom:'yasashii',id:'mudah / baik hati'},
+    {jp:'おもしろい',rom:'omoshiroi',id:'menarik / lucu'},
+    {jp:'つまらない',rom:'tsumaranai',id:'membosankan'},
+    {jp:'たのしい',rom:'tanoshii',id:'menyenangkan'},
+    {jp:'かなしい',rom:'kanashii',id:'sedih'},
+    {jp:'うれしい',rom:'ureshii',id:'senang / gembira'},
+    {jp:'こわい',rom:'kowai',id:'menakutkan / takut'},
+    {jp:'いたい',rom:'itai',id:'sakit / nyeri'},
+    {jp:'ねむい',rom:'nemui',id:'mengantuk'},
+    {jp:'はやい',rom:'hayai',id:'cepat'},
+    {jp:'おそい',rom:'osoi',id:'lambat'},
+    {jp:'ひろい',rom:'hiroi',id:'luas / lebar'},
+    {jp:'せまい',rom:'semai',id:'sempit'},
+    {jp:'かわいい',rom:'kawaii',id:'imut / lucu (penampilan)'},
+    {jp:'かっこいい',rom:'kakkoii',id:'keren / tampan'},
+    {jp:'うつくしい',rom:'utsukushii',id:'indah / cantik'},
+    {jp:'きたない',rom:'kitanai',id:'kotor'},
+    {jp:'きれいな',rom:'kirei na',id:'bersih / cantik'},
+    {jp:'いそがしい',rom:'isogashii',id:'sibuk'},
+    {jp:'ひまな',rom:'hima na',id:'tidak sibuk / senggang'},
+    {jp:'げんきな',rom:'genki na',id:'sehat / bersemangat'},
+    {jp:'しずかな',rom:'shizuka na',id:'tenang / hening'},
+    {jp:'にぎやかな',rom:'nigiyaka na',id:'ramai / meriah'},
+    {jp:'べんりな',rom:'benri na',id:'praktis / nyaman'},
+    {jp:'すきな',rom:'suki na',id:'disukai'},
+    {jp:'きらいな',rom:'kirai na',id:'dibenci / tidak suka'},
+    {jp:'あぶない',rom:'abunai',id:'berbahaya'},
+    {jp:'あんぜんな',rom:'anzen na',id:'aman'},
+    {jp:'かんたんな',rom:'kantan na',id:'mudah / sederhana'},
+    {jp:'すばらしい',rom:'subarashii',id:'luar biasa / menakjubkan'},
+    {jp:'しあわせな',rom:'shiawase na',id:'bahagia'},
+    {jp:'さびしい',rom:'sabishii',id:'kesepian'},
+    {jp:'はずかしい',rom:'hazukashii',id:'malu'},
+    {jp:'めずらしい',rom:'mezurashii',id:'langka / tidak biasa'},
+    {jp:'まじめな',rom:'majime na',id:'serius / tekun'},
+    {jp:'しんせつな',rom:'shinsetsu na',id:'ramah / baik hati'},
+  ],
+  'Kata Keterangan': [
+    {jp:'とても',rom:'totemo',id:'sangat'},
+    {jp:'すごく',rom:'sugoku',id:'sangat (kasual)'},
+    {jp:'すこし',rom:'sukoshi',id:'sedikit'},
+    {jp:'ちょっと',rom:'chotto',id:'sedikit (kasual)'},
+    {jp:'たくさん',rom:'takusan',id:'banyak'},
+    {jp:'もっと',rom:'motto',id:'lebih lagi'},
+    {jp:'いちばん',rom:'ichiban',id:'paling / nomor satu'},
+    {jp:'また',rom:'mata',id:'lagi / kembali'},
+    {jp:'もう',rom:'mou',id:'sudah / lagi'},
+    {jp:'まだ',rom:'mada',id:'belum / masih'},
+    {jp:'いつも',rom:'itsumo',id:'selalu'},
+    {jp:'ときどき',rom:'tokidoki',id:'kadang-kadang'},
+    {jp:'たまに',rom:'tama ni',id:'sesekali / jarang'},
+    {jp:'よく',rom:'yoku',id:'sering / baik'},
+    {jp:'あまり〜ない',rom:'amari ~ nai',id:'tidak terlalu ~'},
+    {jp:'ぜんぜん〜ない',rom:'zenzen ~ nai',id:'sama sekali tidak ~'},
+    {jp:'はやく',rom:'hayaku',id:'cepat / segera'},
+    {jp:'ゆっくり',rom:'yukkuri',id:'perlahan'},
+    {jp:'いっしょに',rom:'issho ni',id:'bersama'},
+    {jp:'ひとりで',rom:'hitori de',id:'sendirian'},
+    {jp:'もちろん',rom:'mochiron',id:'tentu saja'},
+    {jp:'たぶん',rom:'tabun',id:'mungkin / barangkali'},
+    {jp:'きっと',rom:'kitto',id:'pasti / tentu'},
+    {jp:'ほんとうに',rom:'hontou ni',id:'sungguh / benar-benar'},
+    {jp:'じつは',rom:'jitsu wa',id:'sebenarnya'},
+    {jp:'はじめて',rom:'hajimete',id:'pertama kali'},
+    {jp:'すぐ',rom:'sugu',id:'segera / langsung'},
+    {jp:'あとで',rom:'ato de',id:'nanti / setelah itu'},
+    {jp:'まず',rom:'mazu',id:'pertama-tama'},
+    {jp:'つぎに',rom:'tsugi ni',id:'selanjutnya'},
+    {jp:'さいごに',rom:'saigo ni',id:'terakhir / akhirnya'},
+    {jp:'だから',rom:'dakara',id:'oleh karena itu'},
+    {jp:'でも',rom:'demo',id:'tapi / namun'},
+    {jp:'そして',rom:'soshite',id:'dan kemudian / lalu'},
+    {jp:'ぜひ',rom:'zehi',id:'tolong / pasti (permohonan kuat)'},
+    {jp:'だいたい',rom:'daitai',id:'kira-kira / hampir'},
+  ],
+  'Tubuh': [
+    {jp:'からだ',rom:'karada',id:'tubuh / badan'},
+    {jp:'あたま',rom:'atama',id:'kepala'},
+    {jp:'かみ',rom:'kami',id:'rambut'},
+    {jp:'かお',rom:'kao',id:'wajah'},
+    {jp:'め',rom:'me',id:'mata'},
+    {jp:'はな',rom:'hana',id:'hidung'},
+    {jp:'くち',rom:'kuchi',id:'mulut'},
+    {jp:'みみ',rom:'mimi',id:'telinga'},
+    {jp:'は',rom:'ha',id:'gigi'},
+    {jp:'くび',rom:'kubi',id:'leher'},
+    {jp:'かた',rom:'kata',id:'bahu'},
+    {jp:'むね',rom:'mune',id:'dada'},
+    {jp:'おなか',rom:'onaka',id:'perut'},
+    {jp:'せなか',rom:'senaka',id:'punggung'},
+    {jp:'て',rom:'te',id:'tangan'},
+    {jp:'ゆび',rom:'yubi',id:'jari'},
+    {jp:'うで',rom:'ude',id:'lengan'},
+    {jp:'あし',rom:'ashi',id:'kaki'},
+    {jp:'ひざ',rom:'hiza',id:'lutut'},
+    {jp:'こし',rom:'koshi',id:'pinggang'},
+    {jp:'ちから',rom:'chikara',id:'kekuatan / tenaga'},
+    {jp:'いたい',rom:'itai',id:'sakit / nyeri'},
+    {jp:'びょうき',rom:'byouki',id:'sakit / penyakit'},
+    {jp:'けが',rom:'kega',id:'luka / cedera'},
+    {jp:'くすり',rom:'kusuri',id:'obat'},
+    {jp:'びょういん',rom:'byouin',id:'rumah sakit'},
+    {jp:'いしゃ',rom:'isha',id:'dokter'},
+  ],
+  'Warna': [
+    {jp:'しろ',rom:'shiro',id:'putih'},
+    {jp:'くろ',rom:'kuro',id:'hitam'},
+    {jp:'あか',rom:'aka',id:'merah'},
+    {jp:'あお',rom:'ao',id:'biru / hijau (alam)'},
+    {jp:'きいろ',rom:'kiiro',id:'kuning'},
+    {jp:'みどり',rom:'midori',id:'hijau'},
+    {jp:'オレンジ',rom:'orenji',id:'oranye'},
+    {jp:'ピンク',rom:'pinku',id:'merah muda'},
+    {jp:'むらさき',rom:'murasaki',id:'ungu'},
+    {jp:'ちゃいろ',rom:'chairo',id:'cokelat'},
+    {jp:'はいいろ',rom:'haiiro',id:'abu-abu'},
+    {jp:'きんいろ',rom:'kin\'iro',id:'emas'},
+    {jp:'ぎんいろ',rom:'gin\'iro',id:'perak'},
+    {jp:'うすい',rom:'usui',id:'tipis / pucat (warna)'},
+    {jp:'こい',rom:'koi',id:'pekat / gelap (warna)'},
+  ],
+  'Alam': [
+    {jp:'そら',rom:'sora',id:'langit'},
+    {jp:'うみ',rom:'umi',id:'laut'},
+    {jp:'やま',rom:'yama',id:'gunung'},
+    {jp:'かわ',rom:'kawa',id:'sungai'},
+    {jp:'みずうみ',rom:'mizuumi',id:'danau'},
+    {jp:'しま',rom:'shima',id:'pulau'},
+    {jp:'もり',rom:'mori',id:'hutan'},
+    {jp:'はな',rom:'hana',id:'bunga'},
+    {jp:'き',rom:'ki',id:'pohon'},
+    {jp:'くさ',rom:'kusa',id:'rumput'},
+    {jp:'いし',rom:'ishi',id:'batu'},
+    {jp:'つち',rom:'tsuchi',id:'tanah'},
+    {jp:'てんき',rom:'tenki',id:'cuaca'},
+    {jp:'はれ',rom:'hare',id:'cerah / sunny'},
+    {jp:'くもり',rom:'kumori',id:'berawan'},
+    {jp:'あめ',rom:'ame',id:'hujan'},
+    {jp:'ゆき',rom:'yuki',id:'salju'},
+    {jp:'かぜ',rom:'kaze',id:'angin'},
+    {jp:'たいふう',rom:'taifuu',id:'taifun / badai'},
+    {jp:'かみなり',rom:'kaminari',id:'petir / guntur'},
+    {jp:'にじ',rom:'niji',id:'pelangi'},
+    {jp:'ひ',rom:'hi',id:'matahari / api'},
+    {jp:'つき',rom:'tsuki',id:'bulan'},
+    {jp:'ほし',rom:'hoshi',id:'bintang'},
+    {jp:'くも',rom:'kumo',id:'awan'},
+    {jp:'いぬ',rom:'inu',id:'anjing'},
+    {jp:'ねこ',rom:'neko',id:'kucing'},
+    {jp:'とり',rom:'tori',id:'burung'},
+    {jp:'うし',rom:'ushi',id:'sapi'},
+    {jp:'うま',rom:'uma',id:'kuda'},
+    {jp:'さる',rom:'saru',id:'monyet'},
+    {jp:'くま',rom:'kuma',id:'beruang'},
+    {jp:'うさぎ',rom:'usagi',id:'kelinci'},
+  ],
+  'Sekolah': [
+    {jp:'せんせい',rom:'sensei',id:'guru / dokter'},
+    {jp:'がくせい',rom:'gakusei',id:'pelajar / mahasiswa'},
+    {jp:'クラス',rom:'kurasu',id:'kelas'},
+    {jp:'きょうしつ',rom:'kyoushitsu',id:'ruang kelas'},
+    {jp:'ほん',rom:'hon',id:'buku'},
+    {jp:'ざっし',rom:'zasshi',id:'majalah'},
+    {jp:'じしょ',rom:'jisho',id:'kamus'},
+    {jp:'ノート',rom:'nooto',id:'buku catatan'},
+    {jp:'えんぴつ',rom:'enpitsu',id:'pensil'},
+    {jp:'ボールペン',rom:'boorupen',id:'pulpen'},
+    {jp:'けしごむ',rom:'keshigomu',id:'penghapus'},
+    {jp:'かばん',rom:'kaban',id:'tas'},
+    {jp:'べんきょう',rom:'benkyou',id:'belajar / studi'},
+    {jp:'しゅくだい',rom:'shukudai',id:'pekerjaan rumah (PR)'},
+    {jp:'しけん',rom:'shiken',id:'ujian / tes'},
+    {jp:'もんだい',rom:'mondai',id:'soal / masalah'},
+    {jp:'こたえ',rom:'kotae',id:'jawaban'},
+    {jp:'にほんご',rom:'nihongo',id:'bahasa Jepang'},
+    {jp:'えいご',rom:'eigo',id:'bahasa Inggris'},
+    {jp:'すうがく',rom:'suugaku',id:'matematika'},
+    {jp:'れきし',rom:'rekishi',id:'sejarah'},
+    {jp:'かがく',rom:'kagaku',id:'ilmu pengetahuan alam'},
+    {jp:'おんがく',rom:'ongaku',id:'musik'},
+    {jp:'たいいく',rom:'taiiku',id:'olahraga (pelajaran)'},
+    {jp:'びじゅつ',rom:'bijutsu',id:'kesenian'},
+  ],
+  'Teknologi': [
+    {jp:'パソコン',rom:'pasokon',id:'komputer / laptop'},
+    {jp:'スマートフォン',rom:'sumaatofon',id:'smartphone'},
+    {jp:'スマホ',rom:'sumaho',id:'smartphone (kasual)'},
+    {jp:'けいたいでんわ',rom:'keitai denwa',id:'telepon genggam'},
+    {jp:'インターネット',rom:'intaanetto',id:'internet'},
+    {jp:'メール',rom:'meeru',id:'email'},
+    {jp:'アプリ',rom:'apuri',id:'aplikasi'},
+    {jp:'ゲーム',rom:'geemu',id:'game / permainan'},
+    {jp:'テレビ',rom:'terebi',id:'televisi'},
+    {jp:'ラジオ',rom:'rajio',id:'radio'},
+    {jp:'カメラ',rom:'kamera',id:'kamera'},
+    {jp:'エアコン',rom:'eakon',id:'AC / air conditioner'},
+    {jp:'れいぞうこ',rom:'reizouko',id:'kulkas'},
+    {jp:'でんしレンジ',rom:'denshi renji',id:'microwave'},
+    {jp:'せんたっき',rom:'sentakki',id:'mesin cuci'},
+    {jp:'でんき',rom:'denki',id:'listrik / lampu'},
+    {jp:'でんち',rom:'denchi',id:'baterai'},
+    {jp:'じゅうでん',rom:'juuden',id:'mengisi daya / charge'},
+    {jp:'パスワード',rom:'pasuwado',id:'kata sandi / password'},
+    {jp:'ダウンロード',rom:'daunroodo',id:'unduh / download'},
+    {jp:'アップロード',rom:'appuroodo',id:'unggah / upload'},
+    {jp:'ウェブサイト',rom:'uebusaito',id:'website'},
+    {jp:'SNS',rom:'esu en esu',id:'media sosial'},
+  ],
+  'Pakaian': [
+    {jp:'ふく',rom:'fuku',id:'pakaian / baju'},
+    {jp:'シャツ',rom:'shatsu',id:'kemeja / kaos'},
+    {jp:'ズボン',rom:'zubon',id:'celana panjang'},
+    {jp:'スカート',rom:'sukaato',id:'rok'},
+    {jp:'ワンピース',rom:'wanpiisu',id:'gaun / dress'},
+    {jp:'コート',rom:'kooto',id:'mantel'},
+    {jp:'セーター',rom:'seetaa',id:'sweater'},
+    {jp:'ジャケット',rom:'jaketto',id:'jaket'},
+    {jp:'くつ',rom:'kutsu',id:'sepatu'},
+    {jp:'くつした',rom:'kutsushita',id:'kaus kaki'},
+    {jp:'ぼうし',rom:'boushi',id:'topi'},
+    {jp:'めがね',rom:'megane',id:'kacamata'},
+    {jp:'かさ',rom:'kasa',id:'payung'},
+    {jp:'ネクタイ',rom:'nekutai',id:'dasi'},
+    {jp:'ゆびわ',rom:'yubiwa',id:'cincin'},
+    {jp:'とけい',rom:'tokei',id:'jam tangan'},
+    {jp:'さいふ',rom:'saifu',id:'dompet'},
+    {jp:'バッグ',rom:'baggu',id:'tas'},
+    {jp:'きもの',rom:'kimono',id:'kimono (pakaian tradisional)'},
+    {jp:'ゆかた',rom:'yukata',id:'yukata (kimono santai)'},
+  ],
+  'Pekerjaan': [
+    {jp:'しごと',rom:'shigoto',id:'pekerjaan'},
+    {jp:'かいしゃ',rom:'kaisha',id:'perusahaan'},
+    {jp:'かいぎ',rom:'kaigi',id:'rapat / pertemuan'},
+    {jp:'いしゃ',rom:'isha',id:'dokter'},
+    {jp:'かんごし',rom:'kangoshi',id:'perawat'},
+    {jp:'せんせい',rom:'sensei',id:'guru'},
+    {jp:'けいかん',rom:'keikan',id:'polisi'},
+    {jp:'しょうぼうし',rom:'shoubоushi',id:'pemadam kebakaran'},
+    {jp:'うんてんしゅ',rom:'untenshu',id:'supir'},
+    {jp:'りょうりにん',rom:'ryourinin',id:'koki / juru masak'},
+    {jp:'かしゅ',rom:'kashu',id:'penyanyi'},
+    {jp:'はいゆう',rom:'haiyuu',id:'aktor / aktris'},
+    {jp:'エンジニア',rom:'enjinia',id:'insinyur / engineer'},
+    {jp:'きかい',rom:'kikai',id:'mesin'},
+    {jp:'おかね',rom:'okane',id:'uang'},
+    {jp:'ねだん',rom:'nedan',id:'harga'},
+    {jp:'わりびき',rom:'waribiki',id:'diskon'},
+    {jp:'しごとをする',rom:'shigoto wo suru',id:'bekerja'},
+    {jp:'やとう',rom:'yatou',id:'mempekerjakan'},
+    {jp:'きゅうりょう',rom:'kyuuryou',id:'gaji'},
+  ],
+};
+
+const GRAMMAR_DATA = [
+  {level:'N5', pattern:'〜は 〜です', mean:'Pola dasar pernyataan. Setara dengan "adalah" dalam bahasa Indonesia. Negatif: じゃありません / ではありません.', examples:[{jp:'わたしは がくせい です。',id:'Saya adalah pelajar.'},{jp:'これは ほん です。',id:'Ini adalah buku.'},{jp:'やまださんは せんせい です。',id:'Pak Yamada adalah guru.'}]},
+  {level:'N5', pattern:'〜は 〜じゃない', mean:'Bentuk negatif informal dari です. Digunakan dalam percakapan sehari-hari.', examples:[{jp:'それは ねこ じゃない。',id:'Itu bukan kucing.'},{jp:'わたしは せんせい じゃない。',id:'Saya bukan guru.'},{jp:'これは やさしく ない。',id:'Ini tidak mudah.'}]},
+  {level:'N5', pattern:'〜が あります / います', mean:'Menyatakan keberadaan. あります untuk benda mati/tumbuhan, います untuk makhluk hidup (manusia & hewan).', examples:[{jp:'つくえの うえに ほんが あります。',id:'Di atas meja ada buku.'},{jp:'こうえんに こどもが います。',id:'Di taman ada anak-anak.'},{jp:'へやに ねこが います。',id:'Di kamar ada kucing.'}]},
+  {level:'N5', pattern:'〜を 〜ます', mean:'Partikel を menandai objek dari kata kerja transitif (kata kerja yang memerlukan objek).', examples:[{jp:'わたしは りんごを たべます。',id:'Saya makan apel.'},{jp:'にほんごを べんきょうします。',id:'Belajar bahasa Jepang.'},{jp:'おんがくを ききます。',id:'Mendengarkan musik.'}]},
+  {level:'N5', pattern:'〜に いきます / きます', mean:'に menandai tujuan pergi/datang. Digunakan dengan kata kerja gerak seperti いく、くる、かえる.', examples:[{jp:'がっこうに いきます。',id:'Pergi ke sekolah.'},{jp:'にほんに いきたい。',id:'Ingin pergi ke Jepang.'},{jp:'うちに かえります。',id:'Pulang ke rumah.'}]},
+  {level:'N5', pattern:'〜で 〜します', mean:'で menandai tempat berlangsungnya aksi ATAU alat/cara melakukan sesuatu.', examples:[{jp:'としょかんで べんきょうします。',id:'Belajar di perpustakaan.'},{jp:'はしで たべます。',id:'Makan dengan sumpit.'},{jp:'でんしゃで いきます。',id:'Pergi dengan kereta.'}]},
+  {level:'N5', pattern:'〜の 〜', mean:'の adalah partikel kepemilikan, seperti "punya" atau "-nya". Juga digunakan untuk menghubungkan kata benda.', examples:[{jp:'わたしの ほん です。',id:'Ini buku saya.'},{jp:'にほんの たべもの が すきです。',id:'Saya suka makanan Jepang.'},{jp:'せんせいの くるま は あかい です。',id:'Mobil pak guru berwarna merah.'}]},
+  {level:'N5', pattern:'〜も 〜', mean:'も berarti "juga" atau "pun". Menggantikan は atau が untuk menyatakan kesamaan.', examples:[{jp:'わたしも がくせい です。',id:'Saya juga seorang pelajar.'},{jp:'ねこも いぬも すきです。',id:'Saya suka kucing maupun anjing.'},{jp:'これも ほしい です。',id:'Saya juga menginginkan ini.'}]},
+  {level:'N5', pattern:'〜から 〜まで', mean:'から = dari (titik awal), まで = sampai/hingga (titik akhir). Digunakan untuk waktu dan tempat.', examples:[{jp:'くじから ごじまで はたらきます。',id:'Bekerja dari jam 9 sampai jam 5.'},{jp:'とうきょうから おおさかまで しんかんせんで いきます。',id:'Pergi dari Tokyo ke Osaka naik Shinkansen.'},{jp:'げつようびから きんようびまで べんきょうします。',id:'Belajar dari Senin sampai Jumat.'}]},
+  {level:'N5', pattern:'〜ましょう / ましょうか', mean:'Mengajak orang lain melakukan sesuatu ("mari kita ~"). ましょうか = "bagaimana kalau kita ~?"', examples:[{jp:'いっしょに たべましょう！',id:'Mari kita makan bersama!'},{jp:'えいがを みましょうか？',id:'Bagaimana kalau kita nonton film?'},{jp:'はじめましょう！',id:'Mari kita mulai!'}]},
+  {level:'N5', pattern:'〜ください', mean:'Meminta sesuatu atau memohon seseorang melakukan sesuatu. Lebih sopan dari ちょうだい.', examples:[{jp:'みずを ください。',id:'Tolong berikan air.'},{jp:'ゆっくり はなしてください。',id:'Tolong bicara perlahan.'},{jp:'ここに かいてください。',id:'Tolong tulis di sini.'}]},
+  {level:'N5', pattern:'〜ない (bentuk negatif)', mean:'Bentuk negatif kata kerja. Kata kerja る → ない, kata kerja う → わない, tidak beraturan: する→しない, くる→こない.', examples:[{jp:'たべない。',id:'(Saya) tidak makan.'},{jp:'にほんごが わからない。',id:'Tidak mengerti bahasa Jepang.'},{jp:'きょうは いかない。',id:'Hari ini tidak pergi.'}]},
+  {level:'N4', pattern:'〜ている', mean:'Menyatakan tindakan yang sedang berlangsung (sedang ~) ATAU kondisi yang sudah terjadi dan hasilnya masih ada.', examples:[{jp:'いま ごはんを たべている。',id:'Sedang makan sekarang.'},{jp:'かれは けっこん している。',id:'Dia sudah menikah (kondisi).'},{jp:'あめが ふっています。',id:'Hujan sedang turun.'}]},
+  {level:'N4', pattern:'〜たい', mean:'Menyatakan keinginan diri sendiri. Ditambahkan ke bentuk ます dari kata kerja, lalu buang ます, tambah たい.', examples:[{jp:'すしを たべたい。',id:'Ingin makan sushi.'},{jp:'にほんに いきたいです。',id:'Ingin pergi ke Jepang.'},{jp:'にほんごが じょうずに なりたい。',id:'Ingin pandai berbahasa Jepang.'}]},
+  {level:'N4', pattern:'〜てもいい', mean:'Menyatakan izin atau kebolehan. 〜てはいけない = tidak boleh (larangan).', examples:[{jp:'ここで しゃしんを とっても いい？',id:'Bolehkah foto di sini?'},{jp:'かえっても いいです。',id:'Boleh pulang.'},{jp:'ここで たばこを すっては いけない。',id:'Dilarang merokok di sini.'}]},
+  {level:'N4', pattern:'〜なければならない', mean:'Menyatakan keharusan ("harus ~"). Versi lebih kasual: 〜ないといけない / 〜なきゃ.', examples:[{jp:'しゅくだいを しなければならない。',id:'Harus mengerjakan PR.'},{jp:'はやく ねなければならない。',id:'Harus tidur lebih awal.'},{jp:'もっと れんしゅうしなきゃ。',id:'Harus berlatih lebih banyak.'}]},
+  {level:'N4', pattern:'〜てから', mean:'Menyatakan urutan aksi: "setelah melakukan A, kemudian B". Menekankan bahwa A selesai dulu baru B.', examples:[{jp:'てを あらってから たべます。',id:'Cuci tangan dulu baru makan.'},{jp:'だいがくを そつぎょうしてから はたらきます。',id:'Setelah lulus kuliah baru bekerja.'},{jp:'シャワーを あびてから ねます。',id:'Setelah mandi baru tidur.'}]},
+  {level:'N4', pattern:'〜たことがある', mean:'Menyatakan pengalaman pernah melakukan sesuatu. Negatif: 〜たことがない (belum pernah).', examples:[{jp:'にほんに いったことが あります。',id:'Saya pernah pergi ke Jepang.'},{jp:'すしを たべたことが ありますか？',id:'Apakah pernah makan sushi?'},{jp:'ふじさんに のぼったことが ない。',id:'Belum pernah mendaki Gunung Fuji.'}]},
+  {level:'N4', pattern:'〜と思います', mean:'Menyatakan pendapat atau dugaan ("Saya pikir ~", "Saya kira ~"). Lebih lembut dari pernyataan langsung.', examples:[{jp:'これは むずかしいと おもいます。',id:'Saya pikir ini sulit.'},{jp:'かれは くるとおもう。',id:'Saya kira dia akan datang.'},{jp:'にほんごは おもしろいと おもいます。',id:'Saya pikir bahasa Jepang menarik.'}]},
+  {level:'N4', pattern:'〜てみる', mean:'Menyatakan mencoba melakukan sesuatu ("mencoba ~"). Menekankan sifat percobaan.', examples:[{jp:'このりょうりを たべてみてください。',id:'Coba makanan ini.'},{jp:'にほんに いってみたい。',id:'Ingin mencoba pergi ke Jepang.'},{jp:'やってみます！',id:'Saya akan coba!'}]},
+  {level:'N3', pattern:'〜ようになる', mean:'Menyatakan perubahan kemampuan atau kebiasaan yang terjadi secara bertahap ("menjadi bisa ~" / "jadi terbiasa ~").', examples:[{jp:'にほんごが はなせるように なった。',id:'Sudah bisa berbicara bahasa Jepang.'},{jp:'まいにち うんどうするように なった。',id:'Sudah terbiasa olahraga setiap hari.'},{jp:'はやく おきられるように なりたい。',id:'Ingin bisa bangun pagi.'}]},
+  {level:'N3', pattern:'〜ために', mean:'Menyatakan tujuan ("demi ~" / "untuk ~"). Digunakan dengan kata benda + の + ために, atau kata kerja kamus + ために.', examples:[{jp:'けんこうのために うんどうします。',id:'Olahraga demi kesehatan.'},{jp:'にほんごを まなぶために にほんへ いく。',id:'Pergi ke Jepang untuk belajar bahasa Jepang.'},{jp:'しょうらいの ために ちょきんしています。',id:'Menabung untuk masa depan.'}]},
+  {level:'N3', pattern:'〜ことができる', mean:'Menyatakan kemampuan secara formal. Setara dengan できる tapi lebih formal dan sering dipakai dalam tulisan.', examples:[{jp:'かんじを よむことが できます。',id:'Bisa membaca kanji.'},{jp:'およぐことが できますか？',id:'Apakah bisa berenang?'},{jp:'いくつかの げんごを はなすことが できる。',id:'Bisa berbicara beberapa bahasa.'}]},
+  {level:'N3', pattern:'〜ば〜ほど', mean:'Menyatakan hubungan proporsional: "semakin A, semakin B". Pola: kata kerja ば + kata kerja kamus + ほど.', examples:[{jp:'れんしゅう すればするほど じょうずに なる。',id:'Semakin banyak latihan, semakin mahir.'},{jp:'たべれば たべるほど ふとる。',id:'Semakin banyak makan, semakin gemuk.'},{jp:'しれば しるほど おもしろくなる。',id:'Semakin tahu, semakin menarik.'}]},
+  {level:'N3', pattern:'〜らしい', mean:'Menyatakan dugaan berdasarkan bukti atau informasi dari luar ("sepertinya ~" / "katanya ~"). Berbeda dari ようだ yang berdasarkan observasi langsung.', examples:[{jp:'あしたは あめが ふるらしい。',id:'Sepertinya besok akan hujan.'},{jp:'かのじょは にほんじんらしい。',id:'Sepertinya dia orang Jepang.'},{jp:'あの えいがは おもしろいらしい よ。',id:'Katanya film itu menarik.'}]},
+];
+
+const KANJI_QUIZ = [
+  {c:'日',r:'nichi/hi',id:'hari / matahari',ex:'日本 = Nihon (Jepang)'},
+  {c:'月',r:'tsuki/getsu',id:'bulan',ex:'月曜日 = Getsuyoubi (Senin)'},
+  {c:'山',r:'yama/san',id:'gunung',ex:'富士山 = Fujisan'},
+  {c:'川',r:'kawa/sen',id:'sungai',ex:'川口 = Kawaguchi'},
+  {c:'火',r:'hi/ka',id:'api',ex:'火曜日 = Kayoubi (Selasa)'},
+  {c:'水',r:'mizu/sui',id:'air',ex:'水曜日 = Suiyoubi (Rabu)'},
+  {c:'木',r:'ki/moku',id:'pohon / kayu',ex:'木曜日 = Mokuyoubi (Kamis)'},
+  {c:'金',r:'kane/kin',id:'uang / emas',ex:'金曜日 = Kin\'youbi (Jumat)'},
+  {c:'土',r:'tsuchi/do',id:'tanah',ex:'土曜日 = Doyoubi (Sabtu)'},
+  {c:'人',r:'hito/jin',id:'orang',ex:'日本人 = Nihonjin'},
+  {c:'口',r:'kuchi/kou',id:'mulut',ex:'入口 = iriguchi (pintu masuk)'},
+  {c:'目',r:'me/moku',id:'mata',ex:'目標 = mokuhyou (target)'},
+  {c:'手',r:'te/shu',id:'tangan',ex:'手紙 = tegami (surat)'},
+  {c:'上',r:'ue/jou',id:'atas',ex:'上手 = jouzu (pandai)'},
+  {c:'下',r:'shita/ka',id:'bawah',ex:'地下 = chika (bawah tanah)'},
+  {c:'大',r:'oo/dai',id:'besar',ex:'大学 = daigaku (universitas)'},
+  {c:'小',r:'chii/shou',id:'kecil',ex:'小学校 = shougakkou (SD)'},
+  {c:'中',r:'naka/chuu',id:'tengah / dalam',ex:'中学校 = chuugakkou (SMP)'},
+  {c:'本',r:'hon/moto',id:'buku / asal',ex:'日本 = Nihon, 本 = hon (buku)'},
+  {c:'食',r:'ta/shoku',id:'makan / makanan',ex:'食べる = taberu (makan)'},
+  {c:'飲',r:'no/in',id:'minum',ex:'飲み物 = nomimono (minuman)'},
+  {c:'見',r:'mi/ken',id:'melihat',ex:'見る = miru (melihat)'},
+  {c:'聞',r:'ki/bun',id:'mendengar',ex:'聞く = kiku (mendengar)'},
+  {c:'言',r:'i/gen',id:'berkata',ex:'言葉 = kotoba (kata/bahasa)'},
+  {c:'来',r:'ku/rai',id:'datang',ex:'来る = kuru (datang)'},
+  {c:'行',r:'i/kou',id:'pergi',ex:'行く = iku (pergi)'},
+  {c:'学',r:'mana/gaku',id:'belajar / ilmu',ex:'学校 = gakkou (sekolah)'},
+  {c:'先',r:'saki/sen',id:'dulu / depan',ex:'先生 = sensei (guru)'},
+  {c:'生',r:'i/sei',id:'hidup / lahir',ex:'先生 = sensei, 生徒 = seito (murid)'},
+  {c:'年',r:'toshi/nen',id:'tahun',ex:'今年 = kotoshi (tahun ini)'},
+  {c:'時',r:'toki/ji',id:'waktu / jam',ex:'時間 = jikan (waktu)'},
+  {c:'白',r:'shiro/haku',id:'putih',ex:'白い = shiroi (putih)'},
+  {c:'黒',r:'kuro/koku',id:'hitam',ex:'黒い = kuroi (hitam)'},
+  {c:'赤',r:'aka/seki',id:'merah',ex:'赤い = akai (merah)'},
+  {c:'青',r:'ao/sei',id:'biru/hijau',ex:'青い = aoi (biru)'},
+  {c:'花',r:'hana/ka',id:'bunga',ex:'花見 = hanami (melihat bunga sakura)'},
+  {c:'空',r:'sora/kuu',id:'langit / kosong',ex:'空 = sora (langit)'},
+  {c:'海',r:'umi/kai',id:'laut',ex:'海外 = kaigai (luar negeri)'},
+  {c:'電',r:'den',id:'listrik',ex:'電車 = densha (kereta), 電話 = denwa (telepon)'},
+  {c:'車',r:'kuruma/sha',id:'kendaraan / mobil',ex:'電車 = densha (kereta), 車 = kuruma (mobil)'},
+  {c:'駅',r:'eki',id:'stasiun',ex:'駅 = eki (stasiun)'},
+  {c:'国',r:'kuni/koku',id:'negara',ex:'外国 = gaikoku (negara asing)'},
+  {c:'語',r:'go',id:'bahasa / kata',ex:'日本語 = Nihongo (bahasa Jepang)'},
+  {c:'友',r:'tomo/yuu',id:'teman / sahabat',ex:'友達 = tomodachi (teman)'},
+  {c:'父',r:'chichi/fu',id:'ayah',ex:'父 = chichi (ayah saya)'},
+  {c:'母',r:'haha/bo',id:'ibu',ex:'母 = haha (ibu saya)'},
+  {c:'子',r:'ko/shi',id:'anak',ex:'子供 = kodomo (anak-anak)'},
+  {c:'女',r:'onna/jo',id:'perempuan',ex:'女の子 = onnanoko (anak perempuan)'},
+  {c:'男',r:'otoko/nan',id:'laki-laki',ex:'男の子 = otokono ko (anak laki-laki)'},
+  {c:'高',r:'taka/kou',id:'tinggi / mahal',ex:'高い = takai (mahal/tinggi)'},
+  {c:'安',r:'yasu/an',id:'murah / aman',ex:'安い = yasui (murah)'},
+  {c:'新',r:'atara/shin',id:'baru',ex:'新しい = atarashii (baru), 新幹線 = shinkansen'},
+  {c:'古',r:'furu/ko',id:'lama / tua',ex:'古い = furui (lama)'},
+  {c:'長',r:'naga/chou',id:'panjang / kepala',ex:'長い = nagai (panjang)'},
+  {c:'半',r:'han',id:'setengah',ex:'半分 = hanbun (setengah), 一時半 = ichi-ji-han'},
+  {c:'分',r:'fun/pun/bu',id:'menit / bagian',ex:'五分 = gofun (5 menit)'},
+  {c:'何',r:'nani/nan',id:'apa',ex:'何 = nani/nan (apa?)'},
+  {c:'今',r:'ima/kon',id:'sekarang',ex:'今日 = kyou (hari ini), 今 = ima (sekarang)'},
+  {c:'毎',r:'mai',id:'setiap',ex:'毎日 = mainichi (setiap hari)'},
+  {c:'書',r:'ka/sho',id:'menulis',ex:'書く = kaku (menulis)'},
+  {c:'読',r:'yo/doku',id:'membaca',ex:'読む = yomu (membaca)'},
+];
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let state = {
+  xp: 0, level: 1,
+  correct: 0, wrong: 0, streak: 0, maxStreak: 0,
+  hiraLearned: new Set(), kataLearned: new Set(),
+  quizType: 'hiragana',
+  quizCorrect: 0, quizWrong: 0, quizStreak: 0,
+  currentQuiz: null, answered: false,
+  activity: [],
+  chatHistory: [],
+};
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem('nihongo_state') || '{}');
+    if (s.xp) state.xp = s.xp;
+    if (s.level) state.level = s.level;
+    if (s.correct) state.correct = s.correct;
+    if (s.wrong) state.wrong = s.wrong;
+    if (s.streak) state.streak = s.streak;
+    if (s.maxStreak) state.maxStreak = s.maxStreak;
+    if (s.hiraLearned) state.hiraLearned = new Set(s.hiraLearned);
+    if (s.kataLearned) state.kataLearned = new Set(s.kataLearned);
+    if (s.activity) state.activity = s.activity;
+  } catch(e) {}
+}
+
+function saveState() {
+  localStorage.setItem('nihongo_state', JSON.stringify({
+    ...state,
+    hiraLearned: [...state.hiraLearned],
+    kataLearned: [...state.kataLearned],
+    chatHistory: [],
+  }));
+}
+
+// ═══════════════════════════════════════════
+// PARTICLES
+// ═══════════════════════════════════════════
+function initParticles() {
+  const wrap = document.getElementById('particles');
+  const chars = ['日','本','語','愛','山','花','月','星','心','道','力','夢'];
+  for (let i = 0; i < 20; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = chars[Math.floor(Math.random() * chars.length)];
+    el.style.cssText = `left:${Math.random()*100}%;font-size:${Math.random()*40+20}px;animation-duration:${Math.random()*20+15}s;animation-delay:${Math.random()*15}s;opacity:${Math.random()*0.5+0.3}`;
+    wrap.appendChild(el);
+  }
+}
+
+// ═══════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════
+function showTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-'+name).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (name === 'quiz') loadQuiz();
+  if (name === 'progress') renderProgress();
+  if (name === 'kanji') renderKanjiGrid();
+  if (name === 'roadmap') rmRender();
+}
+
+// ═══════════════════════════════════════════
+// KANA GRIDS
+// ═══════════════════════════════════════════
+let currentModalKana = null;
+
+function renderKana(data, gridId, learnedSet, type) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = '';
+  data.forEach((k, i) => {
+    const learned = learnedSet.has(k.c);
+    const card = document.createElement('div');
+    card.className = 'kana-card' + (learned ? ' learned' : '');
+    card.innerHTML = `${learned ? '<div class="learned-badge"></div>' : ''}<span class="kana-char">${k.c}</span><span class="kana-rom">${learned ? k.r : '?'}</span>`;
+    card.onclick = () => openKanaModal(k, type, learnedSet);
+    grid.appendChild(card);
+  });
+  updateKanaStats();
+}
+
+function openKanaModal(k, type, learnedSet) {
+  currentModalKana = {k, type};
+  document.getElementById('modalChar').textContent = k.c;
+  document.getElementById('modalTitle').textContent = `"${k.r}" — ${type === 'hiragana' ? 'Hiragana' : 'Katakana'}`;
+  document.getElementById('modalDetail').innerHTML = `<strong style="color:var(--gold2)">${k.c}</strong> dibaca <strong style="color:var(--teal)">${k.r}</strong><br><br>Contoh: ${k.ex}`;
+  const btn = document.getElementById('modalLearnBtn');
+  const learned = type === 'hiragana' ? state.hiraLearned.has(k.c) : state.kataLearned.has(k.c);
+  btn.textContent = learned ? '✓ Sudah Dikuasai' : '✓ Tandai Sudah Tahu';
+  btn.style.background = learned ? 'var(--muted2)' : 'var(--teal)';
+  document.getElementById('kanaModal').classList.add('show');
+}
+
+function markLearned() {
+  if (!currentModalKana) return;
+  const {k, type} = currentModalKana;
+  if (type === 'kanji') { markKanjiLearned(k); return; }
+  if (type === 'hiragana') {
+    state.hiraLearned.add(k.c);
+    renderKana(HIRAGANA, 'hiraganaGrid', state.hiraLearned, 'hiragana');
+  } else {
+    state.kataLearned.add(k.c);
+    renderKana(KATAKANA, 'katakanaGrid', state.kataLearned, 'katakana');
+  }
+  addXP(5);
+  saveState();
+  showToast(`+5 XP! ${k.c} dikuasai!`, 'success');
+  closeModal();
+}
+
+function closeModal() {
+  document.getElementById('kanaModal').classList.remove('show');
+}
+
+function updateKanaStats() {
+  const hl = state.hiraLearned.size;
+  const kl = state.kataLearned.size;
+  document.getElementById('hiraLearned').textContent = hl;
+  document.getElementById('hiraPercent').textContent = Math.round(hl/46*100) + '%';
+  document.getElementById('kataLearned').textContent = kl;
+  document.getElementById('kataPercent').textContent = Math.round(kl/46*100) + '%';
+  document.getElementById('kanjiLearned').textContent = hl + kl;
+}
+
+// ═══════════════════════════════════════════
+// VOCAB SEARCH
+// ═══════════════════════════════════════════
+let currentVocabCat = 'Sapaan';
+let vocabSearchQuery = '';
+
+function filterVocabSearch() {
+  vocabSearchQuery = document.getElementById('vocabSearch').value.toLowerCase();
+  renderVocab();
+}
+
+function renderVocabCats() {
+  const wrap = document.getElementById('vocabCats');
+  // Count total words
+  const total = Object.values(VOCAB_DATA).reduce((s,arr)=>s+arr.length,0);
+  document.getElementById('vocabTotalCount').textContent = total + '+ kata tersedia';
+  Object.keys(VOCAB_DATA).forEach(cat => {
+    const pill = document.createElement('span');
+    pill.className = 'topic-pill' + (cat === currentVocabCat ? ' active' : '');
+    pill.textContent = cat + ' (' + VOCAB_DATA[cat].length + ')';
+    pill.onclick = () => {
+      currentVocabCat = cat;
+      vocabSearchQuery = '';
+      document.getElementById('vocabSearch').value = '';
+      document.querySelectorAll('#vocabCats .topic-pill').forEach(p=>p.classList.remove('active'));
+      pill.classList.add('active');
+      renderVocab();
+    };
+    wrap.appendChild(pill);
+  });
+}
+
+function renderVocab() {
+  const grid = document.getElementById('vocabGrid');
+  grid.innerHTML = '';
+  let data = VOCAB_DATA[currentVocabCat] || [];
+  if (vocabSearchQuery) {
+    const allWords = Object.values(VOCAB_DATA).flat();
+    data = allWords.filter(v =>
+      v.jp.includes(vocabSearchQuery) ||
+      v.rom.toLowerCase().includes(vocabSearchQuery) ||
+      v.id.toLowerCase().includes(vocabSearchQuery)
+    );
+  }
+  document.getElementById('vocabCountLabel').textContent = `Menampilkan ${data.length} kata`;
+  data.forEach(v => {
+    const card = document.createElement('div');
+    card.className = 'vocab-card';
+    card.innerHTML = `<div class="vocab-tag">${v.cat || currentVocabCat}</div><span class="vocab-jp">${v.jp}</span><span class="vocab-rom">${v.rom}</span><span class="vocab-id">${v.id}</span>`;
+    card.onclick = () => { card.classList.toggle('flipped'); if(!card.classList.contains('_xp')){ card.classList.add('_xp'); addXP(1); } };
+    grid.appendChild(card);
+  });
+}
+
+// ═══════════════════════════════════════════
+// KANJI GRID
+// ═══════════════════════════════════════════
+let kanjiLearnedSet = new Set();
+
+function renderKanjiGrid() {
+  const grid = document.getElementById('kanjiGrid');
+  if (grid.dataset.built) { updateKanjiStats(); return; }
+  grid.dataset.built = '1';
+  KANJI_QUIZ.forEach(k => {
+    const learned = kanjiLearnedSet.has(k.c);
+    const card = document.createElement('div');
+    card.className = 'kana-card' + (learned ? ' learned' : '');
+    card.style.minHeight = '80px';
+    card.innerHTML = `${learned ? '<div class="learned-badge"></div>' : ''}
+      <span class="kana-char" style="font-size:1.8rem">${k.c}</span>
+      <span class="kana-rom" style="font-size:0.55rem;line-height:1.4">${learned ? k.r : '?'}</span>`;
+    card.onclick = () => openKanjiModal(k);
+    grid.appendChild(card);
+  });
+  updateKanjiStats();
+}
+
+function openKanjiModal(k) {
+  currentModalKana = {k, type:'kanji'};
+  document.getElementById('modalChar').textContent = k.c;
+  document.getElementById('modalTitle').textContent = `"${k.r}" — Kanji N5`;
+  document.getElementById('modalDetail').innerHTML =
+    `<strong style="color:var(--gold2);font-size:1.1rem">${k.c}</strong> — <strong style="color:var(--teal)">${k.r}</strong><br><br>
+    <span style="color:var(--text)">Arti: <strong>${k.id}</strong></span><br><br>
+    <span style="color:var(--muted)">Contoh: ${k.ex}</span>`;
+  const btn = document.getElementById('modalLearnBtn');
+  const learned = kanjiLearnedSet.has(k.c);
+  btn.textContent = learned ? '✓ Sudah Dikuasai' : '✓ Tandai Sudah Tahu';
+  btn.style.background = learned ? 'var(--muted2)' : 'var(--gold)';
+  btn.style.color = learned ? '#fff' : 'var(--bg)';
+  btn.onclick = () => markKanjiLearned(k);
+  document.getElementById('kanaModal').classList.add('show');
+}
+
+function markKanjiLearned(k) {
+  kanjiLearnedSet.add(k.c);
+  // Refresh grid
+  document.getElementById('kanjiGrid').dataset.built = '';
+  document.getElementById('kanjiGrid').innerHTML = '';
+  renderKanjiGrid();
+  addXP(8);
+  saveState();
+  showToast(`+8 XP! 漢字 ${k.c} dikuasai!`, 'success');
+  closeModal();
+}
+
+function updateKanjiStats() {
+  const n = kanjiLearnedSet.size;
+  const el1 = document.getElementById('kanjiLearnedCount');
+  const el2 = document.getElementById('kanjiPercent');
+  if(el1) el1.textContent = n;
+  if(el2) el2.textContent = Math.round(n/KANJI_QUIZ.length*100) + '%';
+  document.getElementById('kanjiLearned').textContent = state.hiraLearned.size + state.kataLearned.size + n;
+}
+
+function startKanjiQuiz() {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-quiz').classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-btn')[5].classList.add('active');
+  state.quizType = 'kanji';
+  document.querySelectorAll('#sec-quiz .topic-pill').forEach(p => {
+    p.classList.toggle('active', p.textContent === 'Kanji');
+  });
+  loadQuiz();
+}
+
+// ═══════════════════════════════════════════
+// GRAMMAR
+// ═══════════════════════════════════════════
+let grammarFilter = 'Semua';
+
+function renderGrammarLevels() {
+  const wrap = document.getElementById('grammarLevels');
+  ['Semua', 'N5', 'N4', 'N3'].forEach(lv => {
+    const pill = document.createElement('span');
+    pill.className = 'topic-pill' + (lv === 'Semua' ? ' active' : '');
+    pill.textContent = lv;
+    pill.onclick = () => { grammarFilter = lv; document.querySelectorAll('#grammarLevels .topic-pill').forEach(p=>p.classList.remove('active')); pill.classList.add('active'); renderGrammar(); };
+    wrap.appendChild(pill);
+  });
+}
+
+function renderGrammar() {
+  const list = document.getElementById('grammarList');
+  list.innerHTML = '';
+  GRAMMAR_DATA.filter(g => grammarFilter === 'Semua' || g.level === grammarFilter).forEach(g => {
+    const item = document.createElement('div');
+    item.className = 'grammar-item';
+    item.innerHTML = `<div class="grammar-header"><span class="grammar-pattern">${g.pattern}</span><span style="display:flex;align-items:center;gap:8px;"><span class="grammar-level" data-lv="${g.level}">${g.level}</span><span class="grammar-arrow">▼</span></span></div><div class="grammar-body"><div class="grammar-mean">${g.mean}</div>${g.examples.map(e=>`<div class="grammar-ex"><span class="grammar-jp">${e.jp}</span><span class="grammar-id2">${e.id}</span></div>`).join('')}</div>`;
+    item.onclick = () => item.classList.toggle('open');
+    list.appendChild(item);
+  });
+}
+
+// ═══════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════
+function selectQuizType(el, type) {
+  document.querySelectorAll('#sec-quiz .topic-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  state.quizType = type;
+  loadQuiz();
+}
+
+function getQuizPool() {
+  if (state.quizType === 'hiragana') return HIRAGANA.map(k => ({char:k.c, answer:k.r, hint:'Apa romaji dari hiragana ini?', type:'romaji'}));
+  if (state.quizType === 'katakana') return KATAKANA.map(k => ({char:k.c, answer:k.r, hint:'Apa romaji dari katakana ini?', type:'romaji'}));
+  if (state.quizType === 'vocab') {
+    const all = Object.values(VOCAB_DATA).flat();
+    return all.map(v => ({char:v.jp, answer:v.id, hint:`Apa arti kata ini?`, type:'vocab', rom:v.rom}));
+  }  if (state.quizType === 'kanji') return KANJI_QUIZ.map(k => ({char:k.c, answer:k.r, hint:'Apa bacaan kanji ini?', type:'kanji', id:k.id}));
+  return HIRAGANA.map(k => ({char:k.c, answer:k.r, hint:'Romaji?', type:'romaji'}));
+}
+
+function loadQuiz() {
+  const pool = getQuizPool();
+  const idx = Math.floor(Math.random() * pool.length);
+  state.currentQuiz = pool[idx];
+  state.answered = false;
+
+  document.getElementById('quizChar').textContent = state.currentQuiz.char;
+  document.getElementById('quizHint').textContent = state.currentQuiz.hint;
+
+  // Adjust font size for longer vocab text
+  const qch = document.getElementById('quizChar');
+  if (state.quizType === 'vocab') {
+    qch.style.fontSize = 'clamp(1.5rem,7vw,3rem)';
+  } else if (state.quizType === 'kanji') {
+    qch.style.fontSize = 'clamp(3rem,12vw,5rem)';
+  } else {
+    qch.style.fontSize = '';
+  }
+  let subEl = document.getElementById('quizSubHint');
+  if (!subEl) {
+    subEl = document.createElement('span');
+    subEl.id = 'quizSubHint';
+    subEl.style.cssText = 'display:block;font-size:0.65rem;color:var(--gold);letter-spacing:0.12em;margin-top:6px;font-family:Space Mono,monospace;';
+    document.querySelector('.quiz-prompt').appendChild(subEl);
+  }
+  subEl.textContent = (state.currentQuiz.type === 'vocab' && state.currentQuiz.rom)
+    ? state.currentQuiz.rom
+    : (state.currentQuiz.type === 'kanji' && state.currentQuiz.id)
+      ? '意味: ' + state.currentQuiz.id
+      : '';
+
+  document.getElementById('quizFeedback').innerHTML = '';
+  document.getElementById('nextQuizBtn').style.display = 'none';
+
+  // Generate wrong options
+  let wrongs = pool.filter(p => p.answer !== state.currentQuiz.answer).map(p => p.answer);
+  wrongs = shuffle(wrongs).slice(0, 3);
+  const options = shuffle([state.currentQuiz.answer, ...wrongs]);
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = opt;
+    btn.onclick = () => checkAnswer(opt, btn);
+    grid.appendChild(btn);
+  });
+}
+
+function checkAnswer(selected, btn) {
+  if (state.answered) return;
+  state.answered = true;
+  const correct = selected === state.currentQuiz.answer;
+
+  document.querySelectorAll('.opt-btn').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === state.currentQuiz.answer) b.classList.add('correct');
+  });
+
+  if (correct) {
+    btn.classList.add('correct');
+    state.quizCorrect++;
+    state.correct++;
+    state.quizStreak++;
+    state.streak = Math.max(state.streak, state.quizStreak);
+    addXP(10 + (state.quizStreak > 3 ? 5 : 0));
+    document.getElementById('quizFeedback').innerHTML = `<span class="feedback-text feedback-correct">✓ Benar! +${state.quizStreak > 3 ? '15' : '10'} XP ${state.quizStreak > 2 ? '🔥 Streak x'+state.quizStreak : ''}</span>`;
+    showToast(`Benar! ${state.quizStreak > 2 ? '🔥 Streak '+state.quizStreak : ''}`, 'success');
+    if (state.quizType === 'hiragana') { state.hiraLearned.add(state.currentQuiz.char); updateKanaStats(); }
+    if (state.quizType === 'katakana') { state.kataLearned.add(state.currentQuiz.char); updateKanaStats(); }
+  } else {
+    btn.classList.add('wrong');
+    state.quizWrong++;
+    state.wrong++;
+    state.quizStreak = 0;
+    document.getElementById('quizFeedback').innerHTML = `<span class="feedback-text feedback-wrong">✗ Salah. Jawaban: <strong>${state.currentQuiz.answer}</strong></span>`;
+  }
+
+  document.getElementById('qCorrect').textContent = state.quizCorrect;
+  document.getElementById('qWrong').textContent = state.quizWrong;
+  document.getElementById('qStreak').textContent = state.quizStreak;
+  document.getElementById('correctTotal').textContent = state.correct;
+  document.getElementById('nextQuizBtn').style.display = 'block';
+  saveState();
+}
+
+// ═══════════════════════════════════════════
+// KANA QUIZ (from kana page buttons)
+// ═══════════════════════════════════════════
+function startKanaQuiz(type) {
+  state.quizType = type;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-quiz').classList.add('active');
+  document.querySelectorAll('.tab-btn')[5].classList.add('active'); // quiz tab (index 5 sekarang)
+  document.querySelectorAll('#sec-quiz .topic-pill').forEach(p => {
+    p.classList.toggle('active', p.textContent === (type === 'hiragana' ? 'Hiragana' : 'Katakana'));
+  });
+  loadQuiz();
+}
+
+function startVocabQuiz() {
+  state.quizType = 'vocab';
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-quiz').classList.add('active');
+  document.querySelectorAll('.tab-btn')[5].classList.add('active');
+  document.querySelectorAll('#sec-quiz .topic-pill').forEach(p => {
+    p.classList.toggle('active', p.textContent === 'Kosakata');
+  });
+  loadQuiz();
+}
+
+// ═══════════════════════════════════════════
+// XP SYSTEM
+// ═══════════════════════════════════════════
+function addXP(amount) {
+  state.xp += amount;
+  const needed = state.level * 100;
+  if (state.xp >= needed) { state.xp -= needed; state.level++; showToast(`🎉 LEVEL UP! Sekarang Level ${state.level}!`, 'success'); }
+  document.getElementById('userXP').textContent = state.xp;
+  document.getElementById('nextXP').textContent = state.level * 100;
+  document.getElementById('userLevel').textContent = state.level;
+  document.getElementById('xpBar').style.width = (state.xp / (state.level * 100) * 100) + '%';
+}
+
+// ═══════════════════════════════════════════
+// PROGRESS
+// ═══════════════════════════════════════════
+function renderProgress() {
+  const grid = document.getElementById('progGrid');
+  grid.innerHTML = '';
+  const items = [
+    {label:'Total XP', val:state.xp + ((state.level-1)*100)+'xp', pct: Math.min(100, (state.level-1)*10), color:'var(--gold)'},
+    {label:'Level', val:state.level, pct: Math.min(100, state.level*10), color:'var(--red)'},
+    {label:'Jawaban Benar', val:state.correct, pct: state.correct > 0 ? Math.min(100, Math.round(state.correct/(state.correct+state.wrong)*100)) : 0, color:'var(--teal)'},
+    {label:'Hiragana Hafal', val:state.hiraLearned.size+'/46', pct:Math.round(state.hiraLearned.size/46*100), color:'var(--blue)'},
+    {label:'Katakana Hafal', val:state.kataLearned.size+'/46', pct:Math.round(state.kataLearned.size/46*100), color:'var(--red2)'},
+    {label:'Kanji Hafal', val:kanjiLearnedSet.size+'/'+KANJI_QUIZ.length, pct:Math.round(kanjiLearnedSet.size/KANJI_QUIZ.length*100), color:'var(--gold2)'},
+    {label:'Max Streak', val:state.streak+'🔥', pct: Math.min(100, state.streak*10), color:'var(--gold)'},
+    {label:'Total Kosakata', val:Object.values(VOCAB_DATA).reduce((s,a)=>s+a.length,0)+'📚', pct:100, color:'var(--teal)'},
+  ];
+  items.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'prog-card';
+    card.innerHTML = `<div class="prog-label">${item.label}</div><div class="prog-val" style="color:${item.color}">${item.val}</div><div class="prog-bar"><div class="prog-fill" style="width:${item.pct}%;background:${item.color}"></div></div>`;
+    grid.appendChild(card);
+  });
+
+  // Streak calendar
+  const cal = document.getElementById('streakCal');
+  cal.innerHTML = '';
+  for (let i = 29; i >= 0; i--) {
+    const day = document.createElement('div');
+    day.className = 'streak-day' + (i === 0 ? ' today' : (state.activity.includes(i) ? ' done' : ''));
+    cal.appendChild(day);
+  }
+}
+
+function resetProgress() {
+  if (!confirm('Reset semua progress? Ini tidak bisa dibatalkan.')) return;
+  localStorage.removeItem('nihongo_state');
+  location.reload();
+}
+
+// ═══════════════════════════════════════════
+// AI CHAT
+// ═══════════════════════════════════════════
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+  appendChat('user', msg);
+  state.chatHistory.push({role:'user', content: msg});
+
+  const btn = document.getElementById('chatSendBtn');
+  btn.disabled = true;
+
+  // Typing indicator
+  const typingId = 'typing_' + Date.now();
+  const typingDiv = document.createElement('div');
+  typingDiv.className = 'msg ai'; typingDiv.id = typingId;
+  typingDiv.innerHTML = '<div class="msg-bubble"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>';
+  document.getElementById('chatMessages').appendChild(typingDiv);
+  scrollChat();
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `Kamu adalah Sensei Yuki, guru bahasa Jepang yang ramah, sabar, dan antusias. Kamu mengajar orang Indonesia belajar bahasa Jepang.
+
+Selalu jawab dalam bahasa Indonesia yang jelas, dengan tambahan contoh dalam bahasa Jepang (tulisan Jepang + romaji + terjemahan).
+
+Format jawaban:
+- Penjelasan singkat dalam bahasa Indonesia
+- Contoh kalimat Jepang (ひらがな/kanji jika perlu, + romaji dalam kurung, + terjemahan)
+- Tip praktis jika relevan
+- Akhiri dengan kalimat penyemangat seperti "がんばって！" atau "上手ですよ！"
+
+Jaga jawaban tetap ringkas dan mudah dipahami. Gunakan emoji secukupnya agar lebih menarik.`,
+        messages: state.chatHistory.slice(-10),
+      })
+    });
+
+    const data = await response.json();
+    document.getElementById(typingId)?.remove();
+
+    const reply = data.content?.map(c => c.text || '').join('') || 'Maaf, ada kesalahan. Coba lagi ya!';
+    state.chatHistory.push({role:'assistant', content: reply});
+    appendChat('ai', reply);
+    addXP(3);
+  } catch(e) {
+    document.getElementById(typingId)?.remove();
+    appendChat('ai', '⚠️ Koneksi bermasalah. Pastikan kamu online dan coba lagi!');
+  }
+
+  btn.disabled = false;
+  input.focus();
+}
+
+function appendChat(role, text) {
+  const wrap = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.innerHTML = `<div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>`;
+  wrap.appendChild(div);
+  scrollChat();
+}
+
+function scrollChat() {
+  const wrap = document.getElementById('chatMessages');
+  setTimeout(() => wrap.scrollTop = wrap.scrollHeight, 50);
+}
+
+function sendQuickMsg(msg) {
+  document.getElementById('chatInput').value = msg;
+  sendChat();
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-ai').classList.add('active');
+  document.querySelectorAll('.tab-btn')[6].classList.add('active'); // AI tab index 6
+}
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+let toastTimer;
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ═══════════════════════════════════════════
+// ROADMAP DATA
+// ═══════════════════════════════════════════
+const ROADMAP = [
+  {
+    id:'s1', jp:'一', title:'Tahap 1 — Fondasi Alfabet',
+    sub:'Hiragana & Katakana lengkap',
+    color:'var(--red)',
+    tasks:[
+      {id:'t1_1', title:'Hafal Hiragana あ行～な行 (25 huruf)', desc:'Pelajari 25 hiragana pertama: あいうえお, かきくけこ, さしすせそ, たちつてと, なにぬねの', xp:50, tab:'hiragana', cond:null},
+      {id:'t1_2', title:'Hafal Hiragana は行～ん (21 huruf)', desc:'Selesaikan sisa hiragana: はひふへほ, まみむめも, やゆよ, らりるれろ, わをん', xp:50, tab:'hiragana', cond:'t1_1'},
+      {id:'t1_3', title:'Quiz Hiragana — Skor minimal 7/10', desc:'Uji kemampuan membaca hiragana. Kerjakan quiz sampai dapat skor 7 benar atau lebih.', xp:75, tab:'quiz', cond:'t1_2'},
+      {id:'t1_4', title:'Hafal Katakana ア行～ナ行 (25 huruf)', desc:'Pelajari 25 katakana pertama. Katakana dipakai untuk kata serapan asing.', xp:50, tab:'katakana', cond:'t1_3'},
+      {id:'t1_5', title:'Hafal Katakana ハ行～ン (21 huruf)', desc:'Selesaikan sisa katakana. Latih dengan mengidentifikasi kata asing seperti コーヒー (kopi).', xp:50, tab:'katakana', cond:'t1_4'},
+      {id:'t1_6', title:'Quiz Katakana — Skor minimal 7/10', desc:'Uji kemampuan membaca katakana. Target skor 7 benar atau lebih.', xp:75, tab:'quiz', cond:'t1_5'},
+    ]
+  },
+  {
+    id:'s2', jp:'二', title:'Tahap 2 — Kosakata Dasar',
+    sub:'200+ kata paling penting',
+    color:'var(--gold)',
+    tasks:[
+      {id:'t2_1', title:'Hafal Sapaan & Ekspresi Dasar (30 kata)', desc:'Pelajari semua kata sapaan: ohayou, konnichiwa, arigatou, sumimasen, dll. Ini paling sering dipakai sehari-hari.', xp:40, tab:'vocab', cond:'t1_6'},
+      {id:'t2_2', title:'Hafal Angka 0–10.000', desc:'Pelajari sistem bilangan Jepang. Wajib untuk menyebut harga, jam, tanggal, dan nomor telepon.', xp:40, tab:'vocab', cond:'t2_1'},
+      {id:'t2_3', title:'Hafal Hari, Bulan & Waktu', desc:'Pelajari nama-nama hari (getsuyoubi~nichiyoubi), bulan (ichigatsu~juunigatsu), dan kata waktu seperti ima, kyou, ashita.', xp:50, tab:'vocab', cond:'t2_2'},
+      {id:'t2_4', title:'Hafal Kosakata Keluarga & Orang', desc:'Pelajari kata untuk anggota keluarga, kata ganti orang (watashi, anata, kare), dan hubungan sosial.', xp:40, tab:'vocab', cond:'t2_3'},
+      {id:'t2_5', title:'Hafal 50 Kata Kerja Dasar', desc:'Pelajari kata kerja paling penting: taberu, nomu, iku, kuru, miru, kiku, hanasu, yomu, kaku, suru, dll.', xp:60, tab:'vocab', cond:'t2_4'},
+      {id:'t2_6', title:'Hafal Kata Sifat い & な (30 kata)', desc:'Pelajari kata sifat dasar: ookii, chiisai, takai, yasui, atsui, samui, omoshiroi, kirei, genki, dll.', xp:50, tab:'vocab', cond:'t2_5'},
+      {id:'t2_7', title:'Quiz Kosakata — Skor minimal 12/20', desc:'Uji semua kosakata yang sudah dipelajari. Target 12 benar dari 20 soal.', xp:100, tab:'quiz', cond:'t2_6'},
+    ]
+  },
+  {
+    id:'s3', jp:'三', title:'Tahap 3 — Grammar N5',
+    sub:'Pola kalimat dasar bahasa Jepang',
+    color:'var(--teal)',
+    tasks:[
+      {id:'t3_1', title:'Kuasai Pola は〜です (A adalah B)', desc:'Pola kalimat paling dasar. "Watashi wa gakusei desu" = Saya adalah pelajar. Pelajari juga bentuk negatif: じゃありません.', xp:50, tab:'grammar', cond:'t2_7'},
+      {id:'t3_2', title:'Kuasai Partikel が (subjek) & を (objek)', desc:'が menandai subjek, を menandai objek kata kerja. Contoh: Neko GA imasu. Ringo WO tabemasu.', xp:50, tab:'grammar', cond:'t3_1'},
+      {id:'t3_3', title:'Kuasai Partikel に & で (tempat & alat)', desc:'に = tujuan/keberadaan, で = tempat aksi/alat. Contoh: gakkou NI iku vs gakkou DE benkyou suru.', xp:50, tab:'grammar', cond:'t3_2'},
+      {id:'t3_4', title:'Kuasai Pola〜ます (kata kerja sopan)', desc:'Bentuk sopan kata kerja. Taberu → Tabemasu. Iku → Ikimasu. Pelajari negatif (masen) dan lampau (mashita).', xp:60, tab:'grammar', cond:'t3_3'},
+      {id:'t3_5', title:'Kuasai Partikel の, も, から〜まで', desc:'の = kepemilikan (watashi NO hon), も = juga (watashi MO), から〜まで = dari〜sampai.', xp:50, tab:'grammar', cond:'t3_4'},
+      {id:'t3_6', title:'Pelajari Grammar N5 Lanjutan (〜ている, 〜たい)', desc:'〜ている = sedang berlangsung. 〜たい = ingin. Ini adalah pola paling sering dipakai dalam percakapan.', xp:60, tab:'grammar', cond:'t3_5'},
+      {id:'t3_7', title:'Latihan Grammar — Selesaikan semua soal latihan', desc:'Kerjakan semua latihan isi partikel yang ada di setiap pola grammar. Pastikan semua benar.', xp:100, tab:'grammar', cond:'t3_6'},
+    ]
+  },
+  {
+    id:'s4', jp:'四', title:'Tahap 4 — Kanji Dasar N5',
+    sub:'60 kanji paling penting',
+    color:'var(--blue)',
+    tasks:[
+      {id:'t4_1', title:'Hafal Kanji Alam: 日月火水木金土', desc:'7 kanji untuk hari dalam seminggu dan elemen alam. Ini juga dipakai untuk nama hari: 月曜日 = Senin.', xp:50, tab:'kanji', cond:'t3_7'},
+      {id:'t4_2', title:'Hafal Kanji Manusia: 人口手目耳口', desc:'Kanji yang berkaitan dengan manusia dan tubuh. Sering muncul dalam kosakata sehari-hari.', xp:50, tab:'kanji', cond:'t4_1'},
+      {id:'t4_3', title:'Hafal Kanji Angka & Ukuran: 一二三大小中上下', desc:'Kanji angka dan ukuran. Penting untuk membaca harga, ukuran, dan arah.', xp:50, tab:'kanji', cond:'t4_2'},
+      {id:'t4_4', title:'Hafal Kanji Kata Kerja Dasar: 食見聞言来行学書読', desc:'Kanji yang merepresentasikan kata kerja paling umum. Sangat sering muncul dalam teks Jepang.', xp:60, tab:'kanji', cond:'t4_3'},
+      {id:'t4_5', title:'Hafal Kanji Waktu & Negara: 年時今毎国語', desc:'Kanji untuk menyatakan waktu, negara, dan bahasa. 日本語 = bahasa Jepang, 今年 = tahun ini.', xp:50, tab:'kanji', cond:'t4_4'},
+      {id:'t4_6', title:'Quiz Kanji — Skor minimal 10/15', desc:'Uji semua kanji yang sudah dipelajari. Target 10 benar dari 15 soal.', xp:100, tab:'quiz', cond:'t4_5'},
+    ]
+  },
+  {
+    id:'s5', jp:'五', title:'Tahap 5 — Percakapan Dasar',
+    sub:'Praktik dengan Sensei AI',
+    color:'#9b59b6',
+    tasks:[
+      {id:'t5_1', title:'Latihan Perkenalan Diri', desc:'Praktikkan memperkenalkan diri: nama, asal negara, pekerjaan, hobi. Gunakan Sensei AI untuk berlatih.', xp:75, tab:'ai', cond:'t4_6'},
+      {id:'t5_2', title:'Latihan Percakapan di Restoran', desc:'Cara memesan makanan: "Kore wo kudasai", menanyakan harga: "Ikura desu ka?", dan mengucapkan terima kasih setelah makan.', xp:75, tab:'ai', cond:'t5_1'},
+      {id:'t5_3', title:'Latihan Percakapan Sehari-hari', desc:'Tanya dan jawab tentang cuaca, waktu, dan kegiatan sehari-hari. Gunakan pola〜ています dan〜ました.', xp:75, tab:'ai', cond:'t5_2'},
+      {id:'t5_4', title:'Latihan Meminta & Memberi Petunjuk Arah', desc:'Cara bertanya arah: "〜はどこですか？", memahami jawaban: migi (kanan), hidari (kiri), massugu (lurus).', xp:75, tab:'ai', cond:'t5_3'},
+      {id:'t5_5', title:'Review Total — Tanya Sensei AI 5 pertanyaan', desc:'Gunakan Sensei AI untuk menanyakan hal-hal yang masih bingung. Minimum 5 pertanyaan tentang materi N5.', xp:100, tab:'ai', cond:'t5_4'},
+    ]
+  },
+  {
+    id:'s6', jp:'六', title:'Tahap 6 — Siap JLPT N5',
+    sub:'Review akhir & persiapan ujian',
+    color:'#e74c3c',
+    tasks:[
+      {id:'t6_1', title:'Quiz Marathon Kosakata (20 soal)', desc:'Kerjakan quiz kosakata full 20 soal tanpa berhenti. Target minimal 15 benar. Ulangi sampai berhasil.', xp:150, tab:'quiz', cond:'t5_5'},
+      {id:'t6_2', title:'Quiz Marathon Kanji (20 soal)', desc:'Kerjakan quiz kanji 20 soal. Target minimal 15 benar. Ini simulasi soal JLPT N5 kanji.', xp:150, tab:'quiz', cond:'t6_1'},
+      {id:'t6_3', title:'Review Grammar N5 + N4 Semua Pola', desc:'Baca ulang semua 25 pola grammar. Pastikan kamu bisa membuat contoh kalimat sendiri untuk setiap pola.', xp:100, tab:'grammar', cond:'t6_2'},
+      {id:'t6_4', title:'Sesi Tanya-Jawab Final dengan Sensei AI', desc:'Minta Sensei AI untuk memberimu soal ujian simulasi N5. Coba jawab dalam bahasa Jepang sebisa mungkin.', xp:200, tab:'ai', cond:'t6_3'},
+      {id:'t6_5', title:'🎉 LULUS N5 — Tandai Selesai!', desc:'Selamat! Jika sudah menyelesaikan semua tahap di atas, kamu sudah siap menghadapi ujian JLPT N5! がんばって！', xp:500, tab:null, cond:'t6_4'},
+    ]
+  }
+];
+
+const MILESTONES = [
+  {id:'ms_hira',   icon:'あ', name:'Master Hiragana',  cond: s => s.hiraLearned.size >= 40},
+  {id:'ms_kata',   icon:'ア', name:'Master Katakana',  cond: s => s.kataLearned.size >= 40},
+  {id:'ms_vocab',  icon:'語', name:'Vocab 100+',       cond: s => s.correct >= 100},
+  {id:'ms_streak', icon:'🔥', name:'Streak 7 Hari',    cond: s => s.streak >= 7},
+  {id:'ms_lv5',    icon:'⭐', name:'Level 5',          cond: s => s.level >= 5},
+  {id:'ms_lv10',   icon:'💎', name:'Level 10',         cond: s => s.level >= 10},
+  {id:'ms_n5',     icon:'🏆', name:'Siap JLPT N5',     cond: s => rmGetDoneCount() >= rmGetTotalCount()},
+];
+
+// Roadmap task completion stored in localStorage
+let rmDone = new Set();
+
+function rmLoadDone() {
+  try {
+    const d = JSON.parse(localStorage.getItem('nihongo_roadmap') || '[]');
+    rmDone = new Set(d);
+  } catch(e) { rmDone = new Set(); }
+}
+
+function rmSaveDone() {
+  localStorage.setItem('nihongo_roadmap', JSON.stringify([...rmDone]));
+}
+
+function rmGetTotalCount() {
+  return ROADMAP.reduce((s, st) => s + st.tasks.length, 0);
+}
+
+function rmGetDoneCount() {
+  return ROADMAP.reduce((s, st) => s + st.tasks.filter(t => rmDone.has(t.id)).length, 0);
+}
+
+function rmIsStageUnlocked(stage) {
+  if (!stage.tasks[0].cond) return true;
+  return rmDone.has(stage.tasks[0].cond);
+}
+
+function rmIsStageDone(stage) {
+  return stage.tasks.every(t => rmDone.has(t.id));
+}
+
+function rmIsStageActive(stage) {
+  return rmIsStageUnlocked(stage) && !rmIsStageDone(stage);
+}
+
+function rmGetCurrentLevel() {
+  const levels = [
+    {jp:'初', name:'Pemula Mutlak', tip:'Mulai dari sini! Fokus menghafal Hiragana dulu sebelum lanjut ke materi berikutnya.'},
+    {jp:'基', name:'Dasar — Menguasai Alfabet', tip:'Kamu sudah tahu alfabet Jepang! Sekarang fokus memperbanyak kosakata dasar.'},
+    {jp:'中', name:'Menengah Awal — Kosakata N5', tip:'Koleksi kata-katamu bertambah! Waktunya belajar pola kalimat (grammar).'},
+    {jp:'文', name:'Grammar N5 — Mulai Bicara', tip:'Grammar sudah oke! Sekarang pelajari kanji dasar untuk bisa membaca teks sederhana.'},
+    {jp:'漢', name:'Kanji Dasar — Bisa Membaca', tip:'Kanji sudah dikuasai! Sekarang praktikkan semua yang sudah dipelajari dalam percakapan.'},
+    {jp:'話', name:'Percakapan — Hampir N5!', tip:'Sudah bisa percakapan dasar! Satu langkah lagi menuju JLPT N5.'},
+    {jp:'N5', name:'🏆 Siap JLPT N5!', tip:'Luar biasa! Kamu sudah menguasai semua materi JLPT N5. Selamat belajar ke level berikutnya!'},
+  ];
+  const doneStages = ROADMAP.filter(s => rmIsStageDone(s)).length;
+  return levels[Math.min(doneStages, levels.length - 1)];
+}
+
+function rmRender() {
+  rmLoadDone();
+  const list = document.getElementById('rmStageList');
+  list.innerHTML = '';
+
+  const totalTasks = rmGetTotalCount();
+  const doneTasks  = rmGetDoneCount();
+  const doneStages = ROADMAP.filter(s => rmIsStageDone(s)).length;
+  const pct = Math.round(doneTasks / totalTasks * 100);
+
+  // Update overall stats
+  document.getElementById('rmDoneTasks').textContent  = doneTasks;
+  document.getElementById('rmTotalTasks').textContent = totalTasks;
+  document.getElementById('rmDoneStages').textContent = doneStages;
+  document.getElementById('rmPct').textContent        = pct + '%';
+  document.getElementById('rmBarFill').style.width    = pct + '%';
+
+  // Level banner
+  const lvl = rmGetCurrentLevel();
+  document.getElementById('rmLevelJP').textContent   = lvl.jp;
+  document.getElementById('rmLevelName').textContent = lvl.name;
+  document.getElementById('rmLevelTip').textContent  = lvl.tip;
+
+  // Milestones
+  const msWrap = document.getElementById('rmMilestones');
+  msWrap.innerHTML = '';
+  MILESTONES.forEach(ms => {
+    const unlocked = ms.cond(state);
+    const el = document.createElement('div');
+    el.className = 'rm-milestone' + (unlocked ? ' unlocked' : '');
+    el.innerHTML = `<span class="ms-icon">${ms.icon}</span><span class="ms-name">${ms.name}</span>`;
+    msWrap.appendChild(el);
+  });
+
+  // Render stages
+  ROADMAP.forEach((stage, si) => {
+    const unlocked = rmIsStageUnlocked(stage);
+    const done     = rmIsStageDone(stage);
+    const active   = rmIsStageActive(stage);
+    const doneCount= stage.tasks.filter(t => rmDone.has(t.id)).length;
+
+    const stageEl = document.createElement('div');
+    stageEl.className = 'rm-stage';
+    stageEl.id = 'rmStage_' + stage.id;
+
+    const statusClass = done ? 'done-stage' : active ? 'active-stage' : !unlocked ? 'locked-stage' : '';
+    const badgeClass  = done ? 'badge-done'  : active ? 'badge-current' : 'badge-locked';
+    const badgeText   = done ? '✓ Selesai'   : active ? '▶ Sedang berjalan' : '🔒 Terkunci';
+    const dotContent  = done ? '✓' : stage.jp;
+
+    stageEl.innerHTML = `
+      <div class="rm-stage-header ${statusClass}" onclick="rmToggleStage('${stage.id}',${!unlocked})">
+        <div class="rm-dot">${dotContent}</div>
+        <div class="rm-stage-info">
+          <div class="rm-stage-title">${stage.title}</div>
+          <div class="rm-stage-sub">${stage.sub} · ${doneCount}/${stage.tasks.length} tugas</div>
+        </div>
+        <span class="rm-stage-badge ${badgeClass}">${badgeText}</span>
+      </div>
+      <div class="rm-stage-body">
+        <ul class="rm-tasks" id="rmTasks_${stage.id}"></ul>
+      </div>`;
+
+    list.appendChild(stageEl);
+
+    // Auto-open active stage
+    if (active && !done) {
+      stageEl.classList.add('open');
+    }
+
+    // Render tasks
+    const taskList = stageEl.querySelector('.rm-tasks');
+    stage.tasks.forEach((task, ti) => {
+      const taskDone    = rmDone.has(task.id);
+      const taskUnlocked= !task.cond || rmDone.has(task.cond);
+      const li = document.createElement('li');
+      li.className = 'rm-task' + (taskDone ? ' task-done' : !taskUnlocked ? ' task-locked' : '');
+
+      const actionBtn = task.tab
+        ? `<button class="task-action" onclick="rmGoToTask('${task.id}','${task.tab}',event)" ${!taskUnlocked ? 'disabled' : ''}>${taskDone ? '✓ Done' : '→ Buka'}</button>`
+        : '';
+
+      const doneBtn = !taskDone && taskUnlocked
+        ? `<button class="task-action" style="margin-top:6px;border-color:var(--teal);color:var(--teal)" onclick="rmQuickComplete('${task.id}',${task.xp},event)">✓ Tandai Selesai</button>`
+        : '';
+
+      li.innerHTML = `
+        <div class="task-check" onclick="rmQuickComplete('${task.id}',${task.xp},event)" style="${!taskDone && taskUnlocked ? 'cursor:pointer' : ''}">${taskDone ? '✓' : ''}</div>
+        <div class="task-info">
+          <div class="task-title">${task.title}</div>
+          <div class="task-desc">${task.desc}</div>
+          <div class="task-xp">+${task.xp} XP saat selesai</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+          ${actionBtn}
+          ${doneBtn}
+        </div>`;
+
+      if (!taskDone && taskUnlocked && task.tab) {
+        li.onclick = (e) => { if (e.target.tagName !== 'BUTTON') rmGoToTask(task.id, task.tab, e); };
+      }
+      taskList.appendChild(li);
+    });
+  });
+}
+
+function rmToggleStage(stageId, locked) {
+  if (locked) { showToast('🔒 Selesaikan tahap sebelumnya dulu!', 'fail'); return; }
+  const el = document.getElementById('rmStage_' + stageId);
+  el.classList.toggle('open');
+}
+
+function rmGoToTask(taskId, tab, e) {
+  e && e.stopPropagation();
+  // Switch to target tab
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + tab).classList.add('active');
+  const tabMap = {hiragana:0,katakana:1,vocab:2,grammar:3,kanji:4,quiz:5,ai:6,roadmap:7,progress:8};
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  if (tabMap[tab] !== undefined && tabBtns[tabMap[tab]]) tabBtns[tabMap[tab]].classList.add('active');
+  if (tab === 'quiz') loadQuiz();
+  if (tab === 'kanji') renderKanjiGrid();
+  showToast(`📌 Pergi ke ${tab} — jangan lupa tandai selesai!`, 'success');
+  window.scrollTo(0, 0);
+}
+
+function rmMarkTaskDone(taskId, xpReward) {
+  if (rmDone.has(taskId)) return;
+  rmDone.add(taskId);
+  rmSaveDone();
+  addXP(xpReward || 50);
+  showToast(`✅ Tugas selesai! +${xpReward} XP`, 'success');
+  rmRender();
+}
+
+// Quick-mark button in roadmap — accessible from each task via double-click
+function rmQuickComplete(taskId, xp, e) {
+  e && e.stopPropagation();
+  if (rmDone.has(taskId)) { showToast('Sudah selesai sebelumnya!', 'success'); return; }
+  if (confirm('Tandai tugas ini sebagai selesai?')) {
+    rmMarkTaskDone(taskId, xp);
+  }
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+loadState();
+rmLoadDone();
+initParticles();
+renderKana(HIRAGANA, 'hiraganaGrid', state.hiraLearned, 'hiragana');
+renderKana(KATAKANA, 'katakanaGrid', state.kataLearned, 'katakana');
+renderVocabCats();
+renderVocab();
+renderGrammarLevels();
+renderGrammar();
+loadQuiz();
+
+// Restore XP bar
+document.getElementById('userXP').textContent = state.xp;
+document.getElementById('nextXP').textContent = state.level * 100;
+document.getElementById('userLevel').textContent = state.level;
+document.getElementById('xpBar').style.width = (state.xp / (state.level * 100) * 100) + '%';
+document.getElementById('correctTotal').textContent = state.correct;
+document.getElementById('kanjiLearned').textContent = state.hiraLearned.size + state.kataLearned.size + kanjiLearnedSet.size;
+document.getElementById('streakCount').textContent = state.streak;
+
+// Show total vocab count in header subtitle
+const totalVocab = Object.values(VOCAB_DATA).reduce((s,a) => s+a.length, 0);
+const totalGrammar = GRAMMAR_DATA.length;
+document.querySelector('.site-sub').textContent =
+  `Nihongo Dōjō — ${totalVocab} Kosakata · ${KANJI_QUIZ.length} Kanji · ${totalGrammar} Pola Grammar · Sensei AI`;
+
+// Mark today active
+if (!state.activity.includes(0)) {
+  state.activity.push(0);
+  saveState();
+}
+</script>
+</body>
+</html>
